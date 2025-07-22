@@ -1,7 +1,7 @@
 Comparisons:
 
-Netbird
-Twingate
-Tailscale
+* Netbird
+* Twingate
+* Tailscale
 
 _TODO: Add spreadsheet/chart_
