@@ -8,5 +8,8 @@
     * [[NetBird Administration]]
     * [[NetBird General Use]]
     * [[NetBird client with multiple Management servers]]
+  * [[SonicWall]]
+    * [[SonicWall SMA 1000]]
+      * [[SonicWall SMA 1000 Virtual Appliance]]
 * [[Wikis]]
   * [[Wiki comparisons]]
