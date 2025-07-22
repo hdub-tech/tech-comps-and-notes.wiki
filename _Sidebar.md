@@ -4,6 +4,7 @@
 * [[ZTNA/VPN|ZTNA-VPN]]
   * [[ZTNA comparisons]]
   * [[NetBird]]
+    * [[NetBird legalese]]
     * [[NetBird First time set‐up]]
     * [[NetBird Administration]]
     * [[NetBird General Use]]
