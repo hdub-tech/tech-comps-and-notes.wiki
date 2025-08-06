@@ -1,6 +1,9 @@
 ## Navigation
 
 * [[Home]]
+* [[Phishing]]
+* [[Wikis]]
+  * [[Wiki comparisons]]
 * [[ZTNA/VPN|ZTNA-VPN]]
   * [[ZTNA comparisons]]
   * [[NetBird]]
@@ -12,5 +15,4 @@
   * [[SonicWall]]
     * [[SonicWall SMA 1000]]
       * [[SonicWall SMA 1000 Virtual Appliance]]
-* [[Wikis]]
-  * [[Wiki comparisons]]
+
