@@ -2,6 +2,8 @@
 
 * [[Home]]
 * [[Phishing]]
+* [[Pentesting]]
+  * [[Metasploit]]
 * [[Wikis]]
   * [[Wiki comparisons]]
 * [[ZTNA/VPN|ZTNA-VPN]]
