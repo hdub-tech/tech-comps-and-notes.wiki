@@ -6,7 +6,7 @@
 ## Kali
 
 > [!TIP]
-> TL;DR: I would install `metasploit-framework` from Kali's repo, and not from the Nightly Installers from Rapid7, because Kali adds some patches that Rapid7 doesn't have.
+> _TL;DR: I would install `metasploit-framework` from Kali's repo, and not from the Nightly Installers from Rapid7, because Kali adds some patches that Rapid7 doesn't have._
 
 Wow the -isms with Kali are just ...special. 
 
@@ -21,8 +21,8 @@ Wow the -isms with Kali are just ...special.
   - [Kali pipelines] for pulling in upstream changes seem to be started manually after manual updates to [debian/changelog]. The `debian` directory contains patches and tests which are done specific to Kali and is not a directory on upstream. 
   - For at least the last 2 years (I stopped scrolling back after that), Kali has updated their metasploit-framework package from upstream AT LEAST once a month. This seems so reasonable to me that, combined with the next section, I would just use this one.
 
-> [!IMPORTANT]
-> Outstanding question: Why is Nightly Installer not match latest tags?
+> [!WARNING]
+> _Outstanding question: Why is Nightly Installer not match latest tags?_
 
 ---
 ### Installing Nightly Installers repo actually misses out on some things Kali has fixed (like `msfdb`)
