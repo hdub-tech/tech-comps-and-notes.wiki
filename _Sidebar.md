@@ -17,4 +17,6 @@
   * [[SonicWall]]
     * [[SonicWall SMA 1000]]
       * [[SonicWall SMA 1000 Virtual Appliance]]
+* [[Random]]
+  * [[Fi Series 3+ GPS dog collar]]
 
