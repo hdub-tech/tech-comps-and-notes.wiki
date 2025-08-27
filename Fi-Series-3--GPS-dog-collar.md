@@ -3,14 +3,13 @@
 
 # Fi Series 3+ dog collar 
 
-https://tryfi.com/
+https://tryfi.com/ - Analyzing as a product for personal use.
 
 - **Start date**: 2025/08/27
-- **End date**: 
-- Analyzing as a product for personal use.
+- **End date**: XXXX
 
 ## General Notes
-1. Been around since 2019
+1. Fi has been around since 2019
 
 > [!NOTE]
 > _Many of these Pros/Cons are "personal", as in things **_I_** do/don't like in things I own, not necessarily "good/bad" things._
