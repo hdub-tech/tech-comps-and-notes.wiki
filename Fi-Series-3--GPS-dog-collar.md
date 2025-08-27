@@ -48,20 +48,22 @@ https://tryfi.com/ - Analyzing as a product for personal use.
 - Track sleep patterns over time to enhance your understanding of your dog’s well-being.
 
 ## Questions
+
+_Some of these I plan to ask directly, some I'm still working thru via KB articles, and I still do not have hands on the product_ 
+
 0. What technology is under the hood for calling home? 
-1. Security audit papers for collar and app?
+1. Security audit report for collar and app?
+2. Do you have a program for reporting security issues?
 2. Can you disable walk tracking?
 3. Can you disable AI companion?
-4. Can you disable 
-5. What data is collected and stored?
-6. How is data stored and processed? 
+6. How/Where is data stored and processed? 
 7. How is data secured?
 8. How long is data retained? Is it retained if accounts are closed? (See Privacy Policy#10) 
 9. Who has access to the data?
 10. How does the share dog live location link work? 
 11. How does Community work / is secured? 
 12. Why do none of your tech job descriptions call out security?
-13. From Privacy Policy: "We do not re-identify personal information that is de-identified." - this says "DO not" ... .not "CAN not" - is this to say the process is actually reversible
+13. From Privacy Policy: "We do not re-identify personal information that is de-identified." - this says "DO not" ... .not "CAN not" - is this to say the process is actually reversible?
 
 ## Privacy Policy notes
 1. 👍 We collect and use geo-location information solely to provide you with our tracking services for the Fi Devices. We also never sell personal information to third parties for monetary gain.
