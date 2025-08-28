@@ -10,6 +10,7 @@ https://tryfi.com/ - Analyzing as a product for personal use.
 
 ## General Notes
 1. Fi has been around since 2019
+2. Uses Decagon.ai 
 
 > [!NOTE]
 > _Many of these Pros/Cons are "personal", as in things **_I_** do/don't like in things I own, not necessarily "good/bad" things._
@@ -46,12 +47,14 @@ https://tryfi.com/ - Analyzing as a product for personal use.
 - Add co-owners
 - Share your dog's live location link with your network. (_Good for when I'm away and if he escapes, but overall not my favorite sort of thing_)
 - Track sleep patterns over time to enhance your understanding of your dog’s well-being.
+- Auto-renewal on by default?
 
 ## Questions
 
 _Some of these I plan to ask directly, some I'm still working thru via KB articles, and I still do not have hands on the product_ 
 
 0. What technology is under the hood for calling home? 
+1. `In order to use the Application, you must have access to a wireless network,` (App Store section) - collar or just the app?
 1. Security audit report for collar and app?
 2. Do you have a program for reporting security issues?
 2. Can you disable walk tracking?
@@ -64,8 +67,16 @@ _Some of these I plan to ask directly, some I'm still working thru via KB articl
 11. How does Community work / is secured? 
 12. Why do none of your tech job descriptions call out security?
 13. From Privacy Policy: "We do not re-identify personal information that is de-identified." - this says "DO not" ... .not "CAN not" - is this to say the process is actually reversible?
+14. Auto-renewal on by default?
+15. TOS#5 responsible for activity by unauthorized users - what about unauthorized users which were able to access the account due to Fi specific data breach?
 
-## Privacy Policy notes
+### TOS corrections
+
+1. `please note Fi is not offered and may not work everywhere...` - never has a close parens
+1. `Returns. Please see our .` see what now
+
+
+## [Privacy Policy](https://tryfi.com/privacypolicy) notes
 1. 👍 We collect and use geo-location information solely to provide you with our tracking services for the Fi Devices. We also never sell personal information to third parties for monetary gain.
 2. 👎 To the extent Fi uses any data derived from our Services for the development or training of artificial intelligence algorithms or machine learning models, 
   a. 👍 (_if it can be trusted_) such data will not contain any personal data.
@@ -83,3 +94,24 @@ _Some of these I plan to ask directly, some I'm still working thru via KB articl
 14. 👍 You can opt-out of tracking for targeted advertising purposes or other sales of Personal Information here, by contacting us, or by broadcasting the global privacy control signal.
 15. 👍 (_Excellent chart breaking down data collection and who it is disclosed and "sold" to, which is pretty standard, which isn't to say great lol_)
 16. 👍 Contact Us. If you have questions or concerns about our privacy policies or information practices, please contact us as set forth above.
+
+## [Cookie Policy](https://tryfi.com/cookiepolicy)
+
+1. :bug: "you can do so at any time through here" - Link is broken for managing your preferences.
+2. :-1: Please note that both Fi and third-party service providers may set cookies on via our Properties – these ‘third party cookies’ are set by domains other than those we control and may recognise your device across different websites.
+3. :-1: :+1: (_Eww it exists, good it can be opt'ed out_) - These technologies employ software code to record users' interactions with the Properties in a manner that allows us to watch DVR-like replays of those user sessions. The replays include users' clicks, mobile app touches, mouse movements, scrolls and keystrokes/key touches during those sessions. For example, we use Hotjar for this purpose - you can learn more about Hotjar at https://www.hotjar.com/legal/policies/privacy/ and you can opt-out of tracking by Hotjar at https://www.hotjar.com/policies/do-not-track/.
+4. :+1: (_Kudos for supplying helpful information and resources_) - For more information about cookies, including about the cookies have been set on your device and how to manage and delete them, visit www.allaboutcookies.org. Also, to learn more about targeting and advertising cookies and your choices more widely, you can go to the Network Advertising Initiative, the Digital Advertising Alliance's Consumer Choice, or if you are in Europe, Your Online Choices.
+
+## [Terms of Service](https://tryfi.com/tos) 
+
+1. YOUR SUBSCRIPTION WILL AUTOMATICALLY RENEW AT THE EXPIRATION OF THE COMMITMENT PERIOD (AND EACH SUCCESSIVE COMMITMENT PERIOD) FOR A PERIOD OF TIME EQUAL TO THE PRIOR COMMITMENT PERIOD (AT FI'S THEN-CURRENT SUBSCRIPTION PRICE) UNLESS YOU (A) OPT OUT OF THE AUTO-RENEWAL, (B) CANCEL OR DECLINE TO RENEW YOUR SUBSCRIPTION/MEMBERSHIP IN ACCORDANCE WITH SECTION 2 OF THE [SUBSCRIPTION AND MEMBERSHIP TERMS AND CONDITIONS](https://tryfi.com/tos#subscriptions-section), (C) CHANGE THE DURATION OF THE COMMITMENT PERIOD PRIOR TO THE EXPIRATION OF SUCH PERIOD
+2. :-1: you will not reproduce, redistribute, sell, create derivative works from, decompile, reverse engineer, or disassemble Fi Offerings in whole or in part
+3. :+1:  YOU WISH TO OPT OUT OF PROMOTIONAL EMAILS, YOU CAN UNSUBSCRIBE FROM OUR PROMOTIONAL EMAIL LIST BY FOLLOWING THE UNSUBSCRIBE OPTIONS IN THE PROMOTIONAL EMAIL ITSELF. IF YOU WISH TO OPT OUT OF PROMOTIONAL CALLS OR TEXTS, YOU MAY TEXT “STOP” FROM THE MOBILE DEVICE RECEIVING THE MESSAGES. 
+4. :-1: YOU ACKNOWLEDGE THAT YOU ARE NOT REQUIRED TO CONSENT TO RECEIVE PROMOTIONAL TEXTS OR CALLS AS A CONDITION OF USING THE FI OFFERINGS OR RELATED SERVICES. 
+5. :-1: :-1: You are responsible for all activity that occurs under your Subscription, including any activity by unauthorized users. 
+6. :-1: As between you and Fi, you retain ownership of all User Content. When you post or otherwise make available User Content through the Fi Offerings, you represent that you own or have the right to use User Content and grant the rights and licenses to Fi that are provided herein.
+7. :-1: :-1: License to User Content & User Data. You grant Fi a worldwide, non-exclusive, sublicensable (through multiple tiers), transferable, royalty-free, fully-paid license and right (including any moral rights) to use, copy, record transmit, distribute, perform and display (through all media now known or later created), edit, modify, and make derivative works from User Content and User Data in any form for the purposes of: (i) operating, maintaining, research, developing, providing and improving the Fi Offerings or other products, services or offerings of Fi; and (ii) developing, training, fine-tuning, and analyzing artificial intelligence, machine learning models and related technology (including by Fi and by third-party service providers acting on Fi’s behalf and for Fi’s benefit. To the extent Fi uses any User Data for the development or training of artificial intelligence algorithms or machine learning models, such User Data will not contain any personal data. Please see our [Privacy Policy](https://tryfi.com/privacypolicy) for further information about how we treat personal data. In addition, you waive any so-called “moral rights” or rights of privacy or publicity in your User Content.
+8. _Ditto for Feedback_ ^^
+9. :sweat_smile: :facepalm: LIMITATIONS OF LOCATION DATA. IN ADDITION, THE LOCATION DATA PROVIDED BY FI OFFERINGS IS PROVIDED FOR BASIC INFORMATIONAL PURPOSES ONLY, AND IS NOT INTENDED TO BE RELIED UPON IN SITUATIONS WHERE PRECISE LOCATION INFORMATION IS NEEDED OR WHERE ERRONEOUS, INACCURATE, TIME-DELAYED OR INCOMPLETE LOCATION DATA MAY LEAD TO DEATH, PERSONAL INJURY, OR PROPERTY OR ENVIRONMENTAL DAMAGE. LOCATION DATA IS APPROXIMATE AND NOT GUARANTEED AND SERVICE MAY BE INTERRUPTED BY OUTAGES, OBSTRUCTIONS OR NETWORK LIMITS.
+
+
