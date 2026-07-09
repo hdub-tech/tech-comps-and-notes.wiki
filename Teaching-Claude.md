@@ -1,0 +1,13 @@
+## Context
+
+I had the horror realization that I need to start interviewing soon, and I remembered that my memory sucks. SOMEONE is going to ask me my thoughts on AI, and I already knew my answer: It's super useful for increasing my speed at things, but I need to watch its output closely, because it does some junior dev things I don't like. The answer I wouldn't have off the top of mind is "give me some examples" - so that is what this page is for. Most of it isn't earth shattering, just little isms.
+
+### When checking for a relative path, check for leading '..', not a leading '/'
+
+This was discovered while having Claude knock out a post-checkout git hook for me which would ensure that worktrees use relative paths for `gitdir`. I've started doing most of my dev work in a [VM which has Claude][claude-vm], with a mounted directory to the repo I am working with. I absolutely do not yet trust it with write git access, so I've generated some readonly PAT for the VM to make it useful. When creating a git worktree, gitdirs are all absolute paths, which is unhelpful on a mounted dir in a VM. (This will eventually be added to [my template-repo]).
+
+<img width="959" height="259" alt="image" src="https://github.com/user-attachments/assets/6c00a873-2817-481e-8481-1ac19c17d917" />
+
+<!-- Links -->
+[claude-vm]: https://github.com/hdub-tech/vagrantfiles/blob/4ef0fd475533e5baf71386c2db4efa17305a37c4/claude
+[my template-repo]: https://github.com/hdub-tech/hdub-tech-repo-template
