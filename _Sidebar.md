@@ -1,12 +1,12 @@
 ## Navigation
 
 * [[Home]]
-* [[Phishing]]
-* [[Pentesting]]
-  * [[Metasploit]]
 * [[AI]]
   * [[Claude Code]]
     * [[Teaching Claude]]
+* [[Pentesting]]
+  * [[Metasploit]]
+* [[Phishing]]
 * [[Wikis]]
   * [[Wiki comparisons]]
 * [[ZTNA/VPN|ZTNA-VPN]]
