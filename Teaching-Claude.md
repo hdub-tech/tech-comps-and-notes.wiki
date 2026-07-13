@@ -5,7 +5,7 @@ I had the horror realization that I need to start interviewing soon, and I remem
 ---
 ### Stop being so verbose on PR bodies
 
-I use PULL_REQUEST_TEMPLATEs heavily, customized per project/repo/task. I generally have a Summary section, and even with a comment to the effect of "this does not need to be fully fleshed out - this is just a quick glance", Claude, when using the template, would write BOOKS about what was changed. 
+I use PULL_REQUEST_TEMPLATEs heavily, [customized per project/repo/task](https://github.com/search?q=owner%3Ahdub-tech+path%3A.github%2FPULL_REQUEST_TEMPLATE.md+-is%3Afork&type=code). I generally have a Summary section, and even with a comment to the effect of "this does not need to be fully fleshed out - this is just a quick glance", Claude, when using the template, would write BOOKS about what was changed. 
 
 I updated my comment to be "Be concise - Files Changed is source of truth" seemed to help somewhat.
 
