@@ -6,6 +6,7 @@
     * [[Teaching Claude]]
 * [[IAC]]
   * [[Ansible]]
+    * [[Molecule]]
 * [[Pentesting]]
   * [[Metasploit]]
 * [[Phishing]]
