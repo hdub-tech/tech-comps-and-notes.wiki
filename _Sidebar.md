@@ -4,6 +4,8 @@
 * [[AI]]
   * [[Claude Code]]
     * [[Teaching Claude]]
+* [[IAC]]
+  * [[Ansible]]
 * [[Pentesting]]
   * [[Metasploit]]
 * [[Phishing]]
