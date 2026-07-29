@@ -6,9 +6,10 @@
     * [[Teaching Claude]]
 * [[CI/CD]]
   * [[GitHub Actions]]
+    * [[Act]] (_GitHub Actions testing_)
 * [[IAC]]
   * [[Ansible]]
-    * [[Molecule]]
+    * [[Molecule]] (_Ansible testing_)
 * [[Pentesting]]
   * [[Metasploit]]
 * [[Phishing]]
