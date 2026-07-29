@@ -2,6 +2,7 @@
 
 ### Will use `.python-version` and doesn't require a version
 
+---
 ### Currently doesn't support Debian images (only [GitHub Action supported environments])
 
 Discovered when messing with [[Act]], and received a similar error:
