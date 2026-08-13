@@ -2,12 +2,17 @@
 
 A collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC] (If this tool was something you were looking for, you might find [my fork of it][hdub-tech/Brute-XMLRPC-fork] more useful as it has a bunch of fixes and added features...that I'm in the process of PR'ing back).
 
+## Table of Contents
+
+* [REST API][#rest-api]
+* [XMLRPC][xmlrpc]
+
 ## REST API
 
 > [!IMPORTANT]
 > Key takeaways:
 >   - 4.4: REST API added
->   - 4.7: `list_users` added to REST API and _intentionally_ has an unauth version which lists users which have made public posts. _If the "Welcome to WordPress" post hasn't been deleted, the first admin user will be returned in this list!_
+>   - 4.7: `list_users` added to REST API and _intentionally_ has an unauth version which lists users which have made public posts. _It appears the first admin user will be returned in this list regardless of if the public "Welcome to WordPress" post is made Private or Deleted!_
 
 The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure:
 <br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/da641fa2-2cc2-491f-9a47-13f5f3ca8252" /><br/><br/>
@@ -27,6 +32,9 @@ What isn't immediately obvious is that you can hit list_users without authentica
 When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_** blog entry authored by the first time set-up admin user. I **THOUGHT** this meant that if this blog post isn't deleted or changed to Private, then the first time set-up admin username will be returned by the `list_users` endpoint without authentication. But I tried both setting the initial blog entry to private AND deleting it, and the first time admin STILL comes back in those results. :shaking_face: :shaking_face: 
 <br/><img width="1213" height="651" alt="image" src="https://github.com/user-attachments/assets/6e962f7f-9e8c-4b47-833a-c6592aef226a" /><br/><br/>
 
+## XMLRPC
+
+_TODO_
 
 <!-- Links -->
 [trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
