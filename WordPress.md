@@ -1,0 +1,32 @@
+# WordPress
+
+A collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC] (If this tool was something you were looking for, you might find [my fork of it][hdub-tech/Brute-XMLRPC-fork] more useful as it has a bunch of fixes and added features...that I'm in the process of PR'ing back).
+
+## REST API
+
+The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure:
+<br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/da641fa2-2cc2-491f-9a47-13f5f3ca8252" /><br/><br/>
+
+The [WordPress 4.7 Release Notes][wp-4.7-rn] mention the enhancement of the REST API to include getting user information:
+<br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/4280ae65-d83c-4218-83b3-acea877cc6f9" /><br/><br/>
+
+You can see further confirmation of that in [the WordPress source code][wp-4.7-list-users]: 
+<br/><img width="750" height="287" alt="image" src="https://github.com/user-attachments/assets/1afc8fef-fc99-4cb4-bc3d-bbcbe2ea8c08" /><br/><br/>
+
+What isn't immediately obvious is that you can hit list-users without authenticating! By design! :shaking_face: It does NOT return ALL USERS when you aren't auth'ed though, just users that have a public post. [Source code here][wp-unauth-list-users]
+<br/><img width="925" height="90" alt="image" src="https://github.com/user-attachments/assets/dd6edac4-8557-45ee-98c1-848cc2156ac0" /><br/><br/>
+
+[reddit discussion here][reddit-unauth-list-users]
+<br/><img width="744" height="432" alt="image" src="https://github.com/user-attachments/assets/50fdc6ac-1350-48a1-8e2a-36ad3106b05d" /><br/><br/>
+
+
+<!-- Links -->
+[trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
+[hdub-tech/Brute-XMLRPC-fork]: https://github.com/hdub-tech/Brute-XMLRPC-fork
+[wp-4.4-rn]: https://wordpress.org/news/2015/12/clifford/
+[wp-4.4-nerf-xmlrpc]: https://github.com/WordPress/wordpress-develop/commit/75ab50c
+[wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
+[wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
+[wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
+[wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
+[reddit-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
