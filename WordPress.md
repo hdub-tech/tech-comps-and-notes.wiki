@@ -4,8 +4,8 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 
 ## Table of Contents
 
-* [REST API][#rest-api]
-* [XMLRPC][xmlrpc]
+* [REST API](#rest-api)
+* [XMLRPC](#xmlrpc)
 
 ## REST API
 
