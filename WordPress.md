@@ -4,6 +4,11 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 
 ## REST API
 
+> [!IMPORTANT]
+> Key takeaways:
+>   - 4.4: REST API added
+>   - 4.7: `list_users` added to REST API and _intentionally_ has an unauth version which lists users which have made public posts. _If the "Welcome to WordPress" post hasn't been deleted, the first admin user will be returned in this list!_
+
 The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure:
 <br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/da641fa2-2cc2-491f-9a47-13f5f3ca8252" /><br/><br/>
 
@@ -13,11 +18,14 @@ The [WordPress 4.7 Release Notes][wp-4.7-rn] mention the enhancement of the REST
 You can see further confirmation of that in [the WordPress source code][wp-4.7-list-users]: 
 <br/><img width="750" height="287" alt="image" src="https://github.com/user-attachments/assets/1afc8fef-fc99-4cb4-bc3d-bbcbe2ea8c08" /><br/><br/>
 
-What isn't immediately obvious is that you can hit list-users without authenticating! By design! :shaking_face: It does NOT return ALL USERS when you aren't auth'ed though, just users that have a public post. [Source code here][wp-unauth-list-users]
+What isn't immediately obvious is that you can hit list_users without authenticating! By design! :shaking_face: It does NOT return ALL USERS when you aren't auth'ed though, just users that have a public post. [Source code here][wp-unauth-list-users]
 <br/><img width="925" height="90" alt="image" src="https://github.com/user-attachments/assets/dd6edac4-8557-45ee-98c1-848cc2156ac0" /><br/><br/>
 
 [reddit discussion here][reddit-unauth-list-users]
 <br/><img width="744" height="432" alt="image" src="https://github.com/user-attachments/assets/50fdc6ac-1350-48a1-8e2a-36ad3106b05d" /><br/><br/>
+
+When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_** blog entry authored by the first time set-up admin user. I **THOUGHT** this meant that if this blog post isn't deleted or changed to Private, then the first time set-up admin username will be returned by the `list_users` endpoint without authentication. But I tried both setting the initial blog entry to private AND deleting it, and the first time admin STILL comes back in those results. :shaking_face: :shaking_face: 
+<br/><img width="1213" height="651" alt="image" src="https://github.com/user-attachments/assets/6e962f7f-9e8c-4b47-833a-c6592aef226a" /><br/><br/>
 
 
 <!-- Links -->
