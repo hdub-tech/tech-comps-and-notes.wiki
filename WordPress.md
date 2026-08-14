@@ -42,13 +42,16 @@ When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_
 
 # XMLRPC
 
+> [!IMPORTANT]
+> Key Takeaways:
+>   - 4.4: XMLRPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
 
 # Tools
 
 ## Containers
 
 - [Official WordPress container][wp-container]
-- [H Dub WordPress compose files] (used for testing the next)
+- [H Dub WordPress compose files][hdub-tech-wp-containers] (used for testing with the Brute-XMLRPC tool)
 
 ## Brute-XMLRPC
 
@@ -56,11 +59,12 @@ When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_
 
 # Resources
 
-The HackTricks wiki has a BUNCH of info about how to (ab)use this endpoint.
+The HackTricks wiki has a BUNCH of info about how to (ab)use WordPress.
 
 <!-- Links -->
 [trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
 [hdub-tech/Brute-XMLRPC-fork]: https://github.com/hdub-tech/Brute-XMLRPC-fork
+[hdub-tech-wp-containers]: https://github.com/hdub-tech/tech-comps-and-notes/tree/main/containers/wordpress
 [wp-4.4-rn]: https://wordpress.org/news/2015/12/clifford/
 [wp-4.4-nerf-xmlrpc]: https://github.com/WordPress/wordpress-develop/commit/75ab50c
 [wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
