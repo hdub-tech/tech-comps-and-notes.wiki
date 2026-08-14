@@ -20,6 +20,7 @@ Table of Contents
 ## Collections
 
 | Type | Changeable? | Ordered? | Has Dupes? | Indexed? | Creation | Casting |
+| --- | --- | --- | --- | --- | --- | --- |
 | List | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | `[1, 2, 2]` or `list((1, 2, 2))` | |
 | Set | :x: but can add/remove | :x: | :x: | :x: | `{1, 2, 2}` or `set((1, 2, 2))` (only keeps `{1, 2}`) | | 
 | Dictionary | :heavy_check_mark: | :heavy_check_mark: (>=3.7) | :x: | :heavy_check_mark: | `{'brand': 'suzuki', 'model': 'sv1000s'}` or `dict(brand = 'suzuki', model = 'sv1000s')` | | 
