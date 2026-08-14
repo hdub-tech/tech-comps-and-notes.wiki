@@ -7,7 +7,7 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 * [REST API](#rest-api)
     * [Listing Users](#listing-users)
         * [First admin always returns?](#first-admin-always-returns)
-* [XMLRPC](#xmlrpc)
+* [XML-RPC](#xml-rpc)
 * [Tools](#tools)
     * [Containers](#containers)
     * [Brute-XMLRPC](#brute-xmlrpc)
@@ -40,12 +40,12 @@ What isn't immediately obvious is that you can hit list_users without authentica
 When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_** blog entry authored by the first time set-up admin user. I **THOUGHT** this meant that if this blog post isn't deleted or changed to Private, then the first time set-up admin username will be returned by the `list_users` endpoint without authentication. But I tried both setting the initial blog entry to private AND deleting it, and the first time admin STILL comes back in those results. :shaking_face: :shaking_face: 
 <br/><img width="1213" height="651" alt="image" src="https://github.com/user-attachments/assets/6e962f7f-9e8c-4b47-833a-c6592aef226a" /><br/><br/>
 
-# XMLRPC
+# XML-RPC
 
 > [!IMPORTANT]
 > Key Takeaways:
->   - 3.5: XMLRPC is [enabled by default][wp-3.5-b1-rn].
->   - 4.4: XMLRPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
+>   - 3.5: XML-RPC is [enabled by default][wp-3.5-b1-rn].
+>   - 4.4: XML-RPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
 
 # Tools
 
