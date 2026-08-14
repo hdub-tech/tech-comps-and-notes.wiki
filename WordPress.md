@@ -19,6 +19,7 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 > Key takeaways:
 >   - 4.4: [REST API added][wp-4.4-rn]
 >   - 4.7: [`list_users` added to REST API][wp-4.7-rn] and _intentionally_ has an unauth version which lists users which have made public posts. _It appears the first admin user will be returned in this list regardless of if the public "Welcome to WordPress" post is made Private or Deleted!_
+>   - [REST API docs][wp-rest-api-docs]
 
 The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure.
 <details><summary><i>Expand to see release note snippet</i></summary>
@@ -54,7 +55,8 @@ TODO - VIDEO
 >   - 3.5: XML-RPC is [enabled by default][wp-3.5-b1-rn].
 >   - 4.4: XML-RPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
 
-Functional request body can be found in [my gist][hdub-text-xmlrpc-request] (credit to pentest friend for supplying).
+- [WordPress XML-RPC docs][wp-xmlrpc]
+- Functional request body can be found in [my gist][hdub-text-xmlrpc-request] (credit to pentest friend for supplying).
 
 # Tools
 
@@ -89,8 +91,10 @@ Functional request body can be found in [my gist][hdub-text-xmlrpc-request] (cre
 [wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
 [wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
 [wp-container]: https://hub.docker.com/_/wordpress
+[wp-rest-api-docs]: https://developer.wordpress.org/rest-api/reference/
 [wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
 [wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
+[wp-xmlrpc]: https://developer.wordpress.org/apis/xml-rpc/
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
 [cloudflare-wp-bf-attack]: https://blog.cloudflare.com/a-look-at-the-new-wordpress-brute-force-amplification-attack/
 [hacktricks-wp]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
