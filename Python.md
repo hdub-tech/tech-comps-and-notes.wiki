@@ -2,11 +2,22 @@
 
 Table of Contents
 
-## Excceptions
+- [Python](#python)
+  - [Exceptions](#exceptions)
+    - [Chain multiple in `except`](#chain-multiple-in-except)
+    - [Add Notes with `e.add_note`](#add-notes-with-eadd_note)
+  - [Concurrency / asyncio](#concurrency-asyncio)
+    - [Tasks start immediately](#tasks-start-immediately)
+    - [Pausing a running loop](#pausing-a-running-loop)
+  - [Linters / Code formatters](#linters-code-formatters)
+    - [Pylint](#pylint)
+    - [Black](#black)
+
+## Exceptions
 
 ### Chain multiple in `except`
 
-[Docs][python-docs-exceptions]
+[Docs][python-docs-exceptions]<BR>
 <img width="830" height="168" alt="image" src="https://github.com/user-attachments/assets/307e1eb1-f36d-4f20-aa8e-4b476510d7f4" />
 
 ### Add Notes with `e.add_note`
