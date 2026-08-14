@@ -5,9 +5,15 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 ## Table of Contents
 
 * [REST API](#rest-api)
+    * [Listing Users](#listing-users)
+        * [First admin always returns?](#first-admin-always-returns)
 * [XMLRPC](#xmlrpc)
+* [Tools](#tools)
+    * [Containers](#containers)
+    * [Brute-XMLRPC](#brute-xmlrpc)
+* [Resources](#resources)
 
-## REST API
+# REST API
 
 > [!IMPORTANT]
 > Key takeaways:
@@ -17,24 +23,40 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure:
 <br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/da641fa2-2cc2-491f-9a47-13f5f3ca8252" /><br/><br/>
 
+## Listing Users
 The [WordPress 4.7 Release Notes][wp-4.7-rn] mention the enhancement of the REST API to include getting user information:
 <br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/4280ae65-d83c-4218-83b3-acea877cc6f9" /><br/><br/>
 
 You can see further confirmation of that in [the WordPress source code][wp-4.7-list-users]: 
 <br/><img width="750" height="287" alt="image" src="https://github.com/user-attachments/assets/1afc8fef-fc99-4cb4-bc3d-bbcbe2ea8c08" /><br/><br/>
 
-What isn't immediately obvious is that you can hit list_users without authenticating! By design! :shaking_face: It does NOT return ALL USERS when you aren't auth'ed though, just users that have a public post. [Source code here][wp-unauth-list-users]
-<br/><img width="925" height="90" alt="image" src="https://github.com/user-attachments/assets/dd6edac4-8557-45ee-98c1-848cc2156ac0" /><br/><br/>
+What isn't immediately obvious is that you can hit list_users without authenticating! By design! :shaking_face: It does NOT return ALL USERS when you aren't auth'ed though, just users that have a public post. [Source code here][wp-unauth-list-users] and [reddit discussion here][reddit-wp-unauth-list-users].
+<details><summary><i>Expand to see snippets of both</i></summary>
+<img width="925" height="90" alt="image" src="https://github.com/user-attachments/assets/dd6edac4-8557-45ee-98c1-848cc2156ac0" /><br/>
+<img width="744" height="432" alt="image" src="https://github.com/user-attachments/assets/50fdc6ac-1350-48a1-8e2a-36ad3106b05d" /><br/><br/>
+</details>
 
-[reddit discussion here][reddit-unauth-list-users]
-<br/><img width="744" height="432" alt="image" src="https://github.com/user-attachments/assets/50fdc6ac-1350-48a1-8e2a-36ad3106b05d" /><br/><br/>
-
+### First admin always returns?
 When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_** blog entry authored by the first time set-up admin user. I **THOUGHT** this meant that if this blog post isn't deleted or changed to Private, then the first time set-up admin username will be returned by the `list_users` endpoint without authentication. But I tried both setting the initial blog entry to private AND deleting it, and the first time admin STILL comes back in those results. :shaking_face: :shaking_face: 
 <br/><img width="1213" height="651" alt="image" src="https://github.com/user-attachments/assets/6e962f7f-9e8c-4b47-833a-c6592aef226a" /><br/><br/>
 
-## XMLRPC
+# XMLRPC
 
-_TODO_
+
+# Tools
+
+## Containers
+
+- [Official WordPress container][wp-container]
+- [H Dub WordPress compose files] (used for testing the next)
+
+## Brute-XMLRPC
+
+
+
+# Resources
+
+The HackTricks wiki has a BUNCH of info about how to (ab)use this endpoint.
 
 <!-- Links -->
 [trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
@@ -43,6 +65,8 @@ _TODO_
 [wp-4.4-nerf-xmlrpc]: https://github.com/WordPress/wordpress-develop/commit/75ab50c
 [wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
 [wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
-[wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
+[wp-container]: https://hub.docker.com/_/wordpress
 [wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
-[reddit-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
+[wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
+[reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
+[hacktricks-wp-xmlrpc]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html#xml-rpc
