@@ -1,6 +1,9 @@
 # WordPress
 
-A collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC] (If this tool was something you were looking for, you might find [my fork of it][hdub-tech/Brute-XMLRPC-fork] more useful as it has a bunch of fixes and added features...that I'm in the process of PR'ing back).
+A collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC] (If this tool was something you were looking for, you might find [my fork of it][hdub-tech/Brute-XMLRPC-fork] more useful (at the time of writing) as it has a bunch of fixes and added features...that I'm in the process of PR'ing back).
+
+- [WordPress release notes][wp-rn] - great place to get confirmation on when things happened in what versions. NOTE: sometimes the final release page does NOT list something added, but you can find it in an RC or beta release note. (Observed in 3.5 with [XML-RPC being enabled by default][wp-3.5-b1-rn]).
+- [WordPress REST API docs][wp-rest-api-docs]
 
 ## Table of Contents
 
@@ -92,6 +95,7 @@ TODO - VIDEO
 [wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
 [wp-container]: https://hub.docker.com/_/wordpress
 [wp-rest-api-docs]: https://developer.wordpress.org/rest-api/reference/
+[wp-rn]: https://wordpress.org/news/category/releases/
 [wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
 [wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
 [wp-xmlrpc]: https://developer.wordpress.org/apis/xml-rpc/
