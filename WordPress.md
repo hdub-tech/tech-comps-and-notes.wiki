@@ -20,12 +20,16 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 >   - 4.4: [REST API added][wp-4.4-rn]
 >   - 4.7: [`list_users` added to REST API][wp-4.7-rn] and _intentionally_ has an unauth version which lists users which have made public posts. _It appears the first admin user will be returned in this list regardless of if the public "Welcome to WordPress" post is made Private or Deleted!_
 
-The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure:
-<br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/da641fa2-2cc2-491f-9a47-13f5f3ca8252" /><br/><br/>
+The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure.
+<details><summary><i>Expand to see release note snippet</i></summary>
+<br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/da641fa2-2cc2-491f-9a47-13f5f3ca8252" />
+</details>
 
 ## Listing Users
-The [WordPress 4.7 Release Notes][wp-4.7-rn] mention the enhancement of the REST API to include getting user information:
-<br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/4280ae65-d83c-4218-83b3-acea877cc6f9" /><br/><br/>
+The [WordPress 4.7 Release Notes][wp-4.7-rn] mention the enhancement of the REST API to include getting user information.
+<details><summary><i>Expand to see release note snippet</i></summary>
+<br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/4280ae65-d83c-4218-83b3-acea877cc6f9" />
+</details>
 
 You can see further confirmation of that in [the WordPress source code][wp-4.7-list-users]: 
 <br/><img width="750" height="287" alt="image" src="https://github.com/user-attachments/assets/1afc8fef-fc99-4cb4-bc3d-bbcbe2ea8c08" /><br/><br/>
@@ -38,7 +42,10 @@ What isn't immediately obvious is that you can hit list_users without authentica
 
 ### First admin always returns?
 When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_** blog entry authored by the first time set-up admin user. I **THOUGHT** this meant that if this blog post isn't deleted or changed to Private, then the first time set-up admin username will be returned by the `list_users` endpoint without authentication. But I tried both setting the initial blog entry to private AND deleting it, and the first time admin STILL comes back in those results. :shaking_face: :shaking_face: 
+<details><summary><i>Expand to see images/videos</i></summary>
 <br/><img width="1213" height="651" alt="image" src="https://github.com/user-attachments/assets/6e962f7f-9e8c-4b47-833a-c6592aef226a" /><br/><br/>
+TODO - VIDEO
+</details>
 
 # XML-RPC
 
@@ -63,11 +70,12 @@ When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_
 
 - The [HackTricks wiki][hacktricks-wp] has a BUNCH of info about how to (ab)use WordPress.
 - [Cloudflare write-up on Brute Force Amplification attack][cloudflare-wp-bf-attack]
-- [Kinsta blog post on xmlrpc][kinsta-xmlrpc], which is where I first saw the "xml-rpc enabled by default since 3.5" (and then confirmed it in the [WordPress 3.5 beta 1 Release Notes][wp-3.5-b1-rn]
+- [Kinsta blog post on xmlrpc][kinsta-xmlrpc], which is where I first saw the "_xml-rpc enabled by default since 3.5_" (and then confirmed it in the [WordPress 3.5 beta 1 Release Notes][wp-3.5-b1-rn])
 
 <!-- Links -->
 [trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
 [hdub-tech/Brute-XMLRPC-fork]: https://github.com/hdub-tech/Brute-XMLRPC-fork
+[hdub-tech-bxr-readme]: https://github.com/hdub-tech/Brute-XMLRPC-fork/blob/main/README.md
 [hdub-tech-vagrantfiles18]: https://github.com/hdub-tech/vagrantfiles/issues/18
 [hdub-tech-wp-containers]: https://github.com/hdub-tech/tech-comps-and-notes/tree/main/containers/wordpress
 [wp-3.5-b1-rn]: https://wordpress.org/news/2012/09/wordpress-3-5-beta-1/
@@ -81,4 +89,5 @@ When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
 [cloudflare-wp-bf-attack]: https://blog.cloudflare.com/a-look-at-the-new-wordpress-brute-force-amplification-attack/
 [hacktricks-wp]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
+[kinsta-xmlrpc]: https://kinsta.com/blog/xmlrpc-php/
 [redhat-rootless-podman]: https://www.redhat.com/en/blog/rootless-podman
