@@ -1,8 +1,12 @@
 # Python
 
+- [Python docs][python]
+- [w3schools]
+
 Table of Contents
 
 - [Python](#python)
+  - [Collections](#collections)
   - [Exceptions](#exceptions)
     - [Chain multiple in `except`](#chain-multiple-in-except)
     - [Add Notes with `e.add_note`](#add-notes-with-eadd_note)
@@ -12,6 +16,14 @@ Table of Contents
   - [Linters / Code formatters](#linters-code-formatters)
     - [Pylint](#pylint)
     - [Black](#black)
+
+## Collections
+
+| Type | Changeable? | Ordered? | Has Dupes? | Indexed? | Creation | Casting |
+| List | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | `[1, 2, 2]` or `list((1, 2, 2))` | |
+| Set | :x: but can add/remove | :x: | :x: | :x: | `{1, 2, 2}` or `set((1, 2, 2))` (only keeps `{1, 2}`) | | 
+| Dictionary | :heavy_check_mark: | :heavy_check_mark: (>=3.7) | :x: | :heavy_check_mark: | `{'brand': 'suzuki', 'model': 'sv1000s'}` or `dict(brand = 'suzuki', model = 'sv1000s')` | | 
+| Tuple | :x: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | `(1, 2, 2)` or `tuple((1, 2, 2))` | |
 
 ## Exceptions
 
@@ -30,7 +42,7 @@ https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes
 
 :shaking_face: 
 
-It took me asking Claude to really catch this. The [Python asyncio][python-asyncio-docs] docs said it, but I misinterpreted the words and example to mean that tasks weren't run until they were awaited.
+It took me asking Claude to really catch this. The [Python asyncio][python-docs-asyncio] docs said it, but I misinterpreted the words and example to mean that tasks weren't run until they were awaited.
 <details><summary><i>Bit I misunderstood</i></summary>
 <img width="1049" height="577" alt="image" src="https://github.com/user-attachments/assets/a6888389-436d-44af-8f4b-0fc0952b44be" />
 </details>
@@ -66,10 +78,13 @@ The [docs][pylint-docs] are great and easily searchable too.
 
 <!-- Links -->
 [hdub-tech-bxr-coros]: https://github.com/hdub-tech/Brute-XMLRPC-fork/commit/8bceab9e5987d34fade3c891e37fecbf809a6cfd
-[python-asyncio-docs]: https://docs.python.org/3/library/asyncio-task.html#creating-tasks
+[python]: https://github.com/python/cpython/tree/main
+[python-docs]: https://docs.python.org/3/library/index.html
+[python-docs-asyncio]: https://docs.python.org/3/library/asyncio-task.html#creating-tasks
 [python-docs-exceptions]: https://docs.python.org/3/tutorial/errors.html
 [python-docs-exc-notes]: https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes
 [Black]: https://github.com/psf/black
 [m2farzan-gist]: https://github.com/m2-farzan/asyncio-pause-resume
 [pylint]: https://github.com/pylint-dev/pylint
 [pylint-docs]: https://pylint.readthedocs.io/en/latest/index.html
+[w3schools]: https://www.w3schools.com/python/python_lists.asp
