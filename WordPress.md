@@ -54,6 +54,8 @@ TODO - VIDEO
 >   - 3.5: XML-RPC is [enabled by default][wp-3.5-b1-rn].
 >   - 4.4: XML-RPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
 
+Functional request body can be found in [my gist][hdub-text-xmlrpc-request] (credit to pentest friend for supplying).
+
 # Tools
 
 ## Containers
@@ -61,6 +63,7 @@ TODO - VIDEO
 - [Official WordPress container][wp-container]
 - [H Dub WordPress compose files][hdub-tech-wp-containers] (used for testing with the Brute-XMLRPC tool)
 - If you run into an issue pulling the WordPress container about `there might not be enough IDs available in the namespace`, see [this issue in my vagrantfiles repo][hdub-tech-vagrantfiles18] and this [RedHat rootless Podman article][redhat-rootless-podman]
+- WordPress switched docker image from mariadb to mysql with 6.4.2 version of WordPress container.
 
 ## Brute-XMLRPC
 
@@ -78,6 +81,7 @@ TODO - VIDEO
 [hdub-tech-bxr-readme]: https://github.com/hdub-tech/Brute-XMLRPC-fork/blob/main/README.md
 [hdub-tech-vagrantfiles18]: https://github.com/hdub-tech/vagrantfiles/issues/18
 [hdub-tech-wp-containers]: https://github.com/hdub-tech/tech-comps-and-notes/tree/main/containers/wordpress
+[hdub-tech-xmlrpc-request]: https://gist.github.com/hdub-tech/c4d28ce321282de429f86df6bc1d554f
 [wp-3.5-b1-rn]: https://wordpress.org/news/2012/09/wordpress-3-5-beta-1/
 [wp-4.4-rn]: https://wordpress.org/news/2015/12/clifford/
 [wp-4.4-nerf-xmlrpc]: https://github.com/WordPress/wordpress-develop/commit/75ab50c
