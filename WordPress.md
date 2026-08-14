@@ -6,6 +6,7 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 - [WordPress REST API docs][wp-rest-api-docs]
 - [WordPress source code][wp-source-code]
 - [WordPress forums][wp-forums]
+- [WordPress CVEs][nist-wp]
 
 ## Table of Contents
 
@@ -117,5 +118,6 @@ TODO - VIDEO
 [hacktricks-wp]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
 [sucuri-xmlrpc]: https://blog.sucuri.net/2015/10/brute-force-amplification-attacks-against-wordpress-xmlrpc.html#comment-6841
 [kinsta-xmlrpc]: https://kinsta.com/blog/xmlrpc-php/
+[nist-wp]: https://nvd.nist.gov/vuln/search#/nvd/home?cpeFilterMode=cpe&cpeName=cpe:2.3:a:wordpress:wordpress:-:*:*:*:*:*:*:*&resultType=records
 [redhat-rootless-podman]: https://www.redhat.com/en/blog/rootless-podman
 [wpxploit]: https://github.com/VigneshSahoo/wpxploit
