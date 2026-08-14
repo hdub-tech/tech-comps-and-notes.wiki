@@ -13,6 +13,8 @@
 * [[Pentesting]]
   * [[Metasploit]]
 * [[Phishing]]
+* [[Programming Languages]]
+    * [[Python]]
 * [[Wikis]]
   * [[Wiki comparisons]]
 * [[ZTNA/VPN|ZTNA-VPN]]
