@@ -1,10 +1,25 @@
 # Python
 
+Table of Contents
+
+## Excceptions
+
+### Chain multiple in `except`
+
+[Docs][python-docs-exceptions]
+<img width="830" height="168" alt="image" src="https://github.com/user-attachments/assets/307e1eb1-f36d-4f20-aa8e-4b476510d7f4" />
+
+### Add Notes with `e.add_note`
+
+https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes 
+
 ## Concurrency / asyncio
 
-### Tasks start immediately :shaking_face: 
+### Tasks start immediately
 
-It took me asking Claude to really catch this. The [Python asyncio][python-asyncio-coros-and-tasks] docs said it, but I misinterpreted the words and example to mean that tasks weren't run until they were awaited.
+:shaking_face: 
+
+It took me asking Claude to really catch this. The [Python asyncio][python-asyncio-docs] docs said it, but I misinterpreted the words and example to mean that tasks weren't run until they were awaited.
 <details><summary><i>Bit I misunderstood</i></summary>
 <img width="1049" height="577" alt="image" src="https://github.com/user-attachments/assets/a6888389-436d-44af-8f4b-0fc0952b44be" />
 </details>
@@ -18,6 +33,10 @@ The response that made me go Ohhhhhh:
 > So by the time your first `gather` returns, all the other "chunks" have already been happily running in the background. `sleep(15)` dutifully sleeps, but the work you thought was gated behind it finished ages ago.
 
 And from there I was able to make [this code][hdub-tech-bxr-coros] work.
+
+### Pausing a running loop
+
+When I was working on [Brute-XMLRPC][hdub-tech-bxr], before I implemented batching by count, I wanted to pause the running loop every random number of minutes. From what I can tell, that doesn't seem do-able "out of the box". I did stumble on [m2farzan's asyncio pause/resume gist][m2farzan-gist] and think it might actually be do-able, but it seemed like more of a lift than was necessary.
 
 ## Linters / Code formatters
 
@@ -36,7 +55,10 @@ The [docs][pylint-docs] are great and easily searchable too.
 
 <!-- Links -->
 [hdub-tech-bxr-coros]: https://github.com/hdub-tech/Brute-XMLRPC-fork/commit/8bceab9e5987d34fade3c891e37fecbf809a6cfd
-[python-asyncio]: https://docs.python.org/3/library/asyncio-task.html#creating-tasks
+[python-asyncio-docs]: https://docs.python.org/3/library/asyncio-task.html#creating-tasks
+[python-docs-exceptions]: https://docs.python.org/3/tutorial/errors.html
+[python-docs-exc-notes]: https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes
 [Black]: https://github.com/psf/black
+[m2farzan-gist]: https://github.com/m2-farzan/asyncio-pause-resume
 [pylint]: https://github.com/pylint-dev/pylint
 [pylint-docs]: https://pylint.readthedocs.io/en/latest/index.html
