@@ -1,0 +1,42 @@
+# Python
+
+## Concurrency / asyncio
+
+### Tasks start immediately :shaking_face: 
+
+It took me asking Claude to really catch this. The [Python asyncio][python-asyncio-coros-and-tasks] docs said it, but I misinterpreted the words and example to mean that tasks weren't run until they were awaited.
+<details><summary><i>Bit I misunderstood</i></summary>
+<img width="1049" height="577" alt="image" src="https://github.com/user-attachments/assets/a6888389-436d-44af-8f4b-0fc0952b44be" />
+</details>
+
+My question to Claude: 
+> I have a list of asyncio Tasks named `tasks`. I have chunked them into another list to break up the work (`chunked_tasks`) and sleep in between chunks. I have a `for chunk in chunked_tasks` which runs `await asyncio.gather(*chunk)` followed by `await asyncio.sleep(15)`, with some print statements letting me know where it is. Based on the print statements, it appears that the next chunk is already processing immediately after the sleep. I have also tried time.sleep(15) . Thoughts?
+
+The response that made me go Ohhhhhh:
+> The issue is almost certainly that tasks contains actual `asyncio.Task` objects (created via `asyncio.create_task()` or `loop.create_task()`), not coroutines. **_Tasks start executing the moment they're created and scheduled on the event loop — they don't wait for you to await them_**. Chunking and gathering them later just controls when you wait for their results, not when they run.
+>
+> So by the time your first `gather` returns, all the other "chunks" have already been happily running in the background. `sleep(15)` dutifully sleeps, but the work you thought was gated behind it finished ages ago.
+
+And from there I was able to make [this code][hdub-tech-bxr-coros] work.
+
+## Linters / Code formatters
+
+### Pylint
+
+On my first foray into Python, I decided I needed a linter to keep my in line. After asking Copilot what some of the options were, I went with [pylint] for basically two reasons: 
+
+- Easy to set-up
+- Strict
+
+The [docs][pylint-docs] are great and easily searchable too.
+
+### Black
+
+[Black] is a CODE FORMATTER, not a linter. I decided against this, because I kind of wanted to do the work myself for now, as a Python newb.
+
+<!-- Links -->
+[hdub-tech-bxr-coros]: https://github.com/hdub-tech/Brute-XMLRPC-fork/commit/8bceab9e5987d34fade3c891e37fecbf809a6cfd
+[python-asyncio]: https://docs.python.org/3/library/asyncio-task.html#creating-tasks
+[Black]: https://github.com/psf/black
+[pylint]: https://github.com/pylint-dev/pylint
+[pylint-docs]: https://pylint.readthedocs.io/en/latest/index.html
