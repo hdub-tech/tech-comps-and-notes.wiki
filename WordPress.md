@@ -45,7 +45,8 @@ When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_
 > [!IMPORTANT]
 > Key Takeaways:
 >   - 4.4: XMLRPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
->   - XMLRPC appears to be enabled by default
+>   - XMLRPC is [enabled by default since 3.5][wp-3.5-b1-rn].
+
 
 # Tools
 
@@ -53,19 +54,24 @@ When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_
 
 - [Official WordPress container][wp-container]
 - [H Dub WordPress compose files][hdub-tech-wp-containers] (used for testing with the Brute-XMLRPC tool)
+- If you run into an issue pulling the WordPress container about `there might not be enough IDs available in the namespace`, see [this issue in my vagrantfiles repo][hdub-tech-vagrantfiles18] and this [RedHat rootless Podman article][redhat-rootless-podman]
 
 ## Brute-XMLRPC
 
-
+[trixsec/Brute-XMLRPC] is a tool that can be used for brute force or multicall attacks against the WordPress XML-RPC feature. I found some issues with this tool. and a few things lacking, so I forked it to [hdub-tech/Brute-XMLRPC-fork], fixed/improved it, and plan to PR it back to the OG repo as soon as I can. Check out [the README][hdub-tech-bxr-readme] for how to use it.
 
 # Resources
 
-The HackTricks wiki has a BUNCH of info about how to (ab)use WordPress.
+- The [HackTricks wiki][hacktricks-wp] has a BUNCH of info about how to (ab)use WordPress.
+- [Cloudflare write-up on Brute Force Amplification attack][cloudflare-wp-bf-attack]
+- [Kinsta blog post on xmlrpc][kinsta-xmlrpc], which is where I first saw the "xml-rpc enabled by default since 3.5" (and then confirmed it in the [WordPress 3.5 beta 1 Release Notes][wp-3.5-b1-rn]
 
 <!-- Links -->
 [trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
 [hdub-tech/Brute-XMLRPC-fork]: https://github.com/hdub-tech/Brute-XMLRPC-fork
+[hdub-tech-vagrantfiles18]: https://github.com/hdub-tech/vagrantfiles/issues/18
 [hdub-tech-wp-containers]: https://github.com/hdub-tech/tech-comps-and-notes/tree/main/containers/wordpress
+[wp-3.5-b1-rn]: https://wordpress.org/news/2012/09/wordpress-3-5-beta-1/
 [wp-4.4-rn]: https://wordpress.org/news/2015/12/clifford/
 [wp-4.4-nerf-xmlrpc]: https://github.com/WordPress/wordpress-develop/commit/75ab50c
 [wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
@@ -74,4 +80,6 @@ The HackTricks wiki has a BUNCH of info about how to (ab)use WordPress.
 [wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
 [wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
-[hacktricks-wp-xmlrpc]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html#xml-rpc
+[cloudflare-wp-bf-attack]: https://blog.cloudflare.com/a-look-at-the-new-wordpress-brute-force-amplification-attack/
+[hacktricks-wp]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
+[redhat-rootless-podman]: https://www.redhat.com/en/blog/rootless-podman
