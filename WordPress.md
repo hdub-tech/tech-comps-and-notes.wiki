@@ -73,7 +73,8 @@ Functional request body can be found in [my gist][hdub-text-xmlrpc-request] (cre
 
 - The [HackTricks wiki][hacktricks-wp] has a BUNCH of info about how to (ab)use WordPress.
 - [Cloudflare write-up on Brute Force Amplification attack][cloudflare-wp-bf-attack]
-- [Kinsta blog post on xmlrpc][kinsta-xmlrpc], which is where I first saw the "_xml-rpc enabled by default since 3.5_" (and then confirmed it in the [WordPress 3.5 beta 1 Release Notes][wp-3.5-b1-rn])
+- [Sucuri XML-RPC amplification attack and prevention blog post][sucuri-xmlrpc]
+- [Kinsta blog post on XML-RPC][kinsta-xmlrpc], which is where I first saw the "_xml-rpc enabled by default since 3.5_" (and then confirmed it in the [WordPress 3.5 beta 1 Release Notes][wp-3.5-b1-rn])
 
 <!-- Links -->
 [trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
@@ -93,5 +94,6 @@ Functional request body can be found in [my gist][hdub-text-xmlrpc-request] (cre
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
 [cloudflare-wp-bf-attack]: https://blog.cloudflare.com/a-look-at-the-new-wordpress-brute-force-amplification-attack/
 [hacktricks-wp]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
+[sucuri-xmlrpc]: https://blog.sucuri.net/2015/10/brute-force-amplification-attacks-against-wordpress-xmlrpc.html#comment-6841
 [kinsta-xmlrpc]: https://kinsta.com/blog/xmlrpc-php/
 [redhat-rootless-podman]: https://www.redhat.com/en/blog/rootless-podman
