@@ -44,9 +44,8 @@ When you first install WordPress, it creates a "Welcome to WordPress" **_PUBLIC_
 
 > [!IMPORTANT]
 > Key Takeaways:
+>   - 3.5: XMLRPC is [enabled by default][wp-3.5-b1-rn].
 >   - 4.4: XMLRPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
->   - XMLRPC is [enabled by default since 3.5][wp-3.5-b1-rn].
-
 
 # Tools
 
