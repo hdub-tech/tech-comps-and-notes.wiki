@@ -57,6 +57,8 @@ TODO - VIDEO
 
 > [!IMPORTANT]
 > Key Takeaways:
+>   - 1.5.0: First - XML-RPC exists
+>   - 2.6.0: [`wp.getUsersBlogs` added][wp-getub-added] (not in 2.5.1 as the [trac ticket says][wp-trac-getUB]
 >   - 3.5: XML-RPC is [enabled by default][wp-3.5-b1-rn].
 >   - 4.4: XML-RPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
 
@@ -75,6 +77,11 @@ TODO - VIDEO
 ## Brute-XMLRPC
 
 [trixsec/Brute-XMLRPC] is a tool that can be used for brute force or multicall attacks against the WordPress XML-RPC feature. I found some issues with this tool. and a few things lacking, so I forked it to [hdub-tech/Brute-XMLRPC-fork], fixed/improved it, and plan to PR it back to the OG repo as soon as I can. Check out [the README][hdub-tech-bxr-readme] for how to use it.
+
+## WPXploit
+
+[WPXploit] is referenced on the XML-RPC section of the [HackTricks wiki][hacktricks-wp]. It supports multi-threaded brute forcing of the XML-RPC API of WordPress **_without_** using the `wp.multicall` f
+
 
 # Resources
 
@@ -97,10 +104,12 @@ TODO - VIDEO
 [wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
 [wp-container]: https://hub.docker.com/_/wordpress
 [wp-forums]: https://wordpress.com/forums/
+[wp-getub-added]: https://github.com/WordPress/wordpress-develop/blob/2.6.0/xmlrpc.php#L319-L323
 [wp-rest-api-docs]: https://developer.wordpress.org/rest-api/reference/
 [wp-rn]: https://wordpress.org/news/category/releases/
 [wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
 [wp-source-code]: https://github.com/WordPress/wordpress-develop
+[wp-trac-getub]: https://core.trac.wordpress.org/ticket/7130
 [wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
 [wp-xmlrpc]: https://developer.wordpress.org/apis/xml-rpc/
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
@@ -109,3 +118,4 @@ TODO - VIDEO
 [sucuri-xmlrpc]: https://blog.sucuri.net/2015/10/brute-force-amplification-attacks-against-wordpress-xmlrpc.html#comment-6841
 [kinsta-xmlrpc]: https://kinsta.com/blog/xmlrpc-php/
 [redhat-rootless-podman]: https://www.redhat.com/en/blog/rootless-podman
+[wpxploit]: https://github.com/VigneshSahoo/wpxploit
