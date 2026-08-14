@@ -21,10 +21,10 @@ Table of Contents
 
 | Type | Changeable? | Ordered? | Has Dupes? | Indexed? | Creation | Casting |
 | --- | --- | --- | --- | --- | --- | --- |
-| List | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | `[1, 2, 2]` or `list((1, 2, 2))` | |
-| Set | :x: but can add/remove | :x: | :x: | :x: | `{1, 2, 2}` or `set((1, 2, 2))` (only keeps `{1, 2}`) | | 
-| Dictionary | :heavy_check_mark: | :heavy_check_mark: (>=3.7) | :x: | :heavy_check_mark: | `{'brand': 'suzuki', 'model': 'sv1000s'}` or `dict(brand = 'suzuki', model = 'sv1000s')` | | 
-| Tuple | :x: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | `(1, 2, 2)` or `tuple((1, 2, 2))` | |
+| List | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | `[1, 2, 2]`<BR>or<BR>list((1, 2, 2))` | |
+| Set | :x: but can add/remove | :x: | :x: | :x: | `{1, 2, 2}`<BR>or<BR>`set((1, 2, 2))` (only keeps `{1, 2}`) | | 
+| Dictionary | :heavy_check_mark: | :heavy_check_mark: (>=3.7) | :x: | :heavy_check_mark: | `{'brand': 'suzuki', 'model': 'sv1000s'}`<BR>or<BR>`dict(brand = 'suzuki', model = 'sv1000s')` | | 
+| Tuple | :x: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | `(1, 2, 2)`<BR>or<BR>`tuple((1, 2, 2))` | |
 
 ## Exceptions
 
