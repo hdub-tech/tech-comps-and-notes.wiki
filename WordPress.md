@@ -17,8 +17,8 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 
 > [!IMPORTANT]
 > Key takeaways:
->   - 4.4: REST API added
->   - 4.7: `list_users` added to REST API and _intentionally_ has an unauth version which lists users which have made public posts. _It appears the first admin user will be returned in this list regardless of if the public "Welcome to WordPress" post is made Private or Deleted!_
+>   - 4.4: [REST API added][wp-4.4-rn]
+>   - 4.7: [`list_users` added to REST API][wp-4.7-rn] and _intentionally_ has an unauth version which lists users which have made public posts. _It appears the first admin user will be returned in this list regardless of if the public "Welcome to WordPress" post is made Private or Deleted!_
 
 The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure:
 <br/><img width="500" height="470" alt="image" src="https://github.com/user-attachments/assets/da641fa2-2cc2-491f-9a47-13f5f3ca8252" /><br/><br/>
