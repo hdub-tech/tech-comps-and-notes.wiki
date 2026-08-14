@@ -4,6 +4,8 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
 
 - [WordPress release notes][wp-rn] - great place to get confirmation on when things happened in what versions. NOTE: sometimes the final release page does NOT list something added, but you can find it in an RC or beta release note. (Observed in 3.5 with [XML-RPC being enabled by default][wp-3.5-b1-rn]).
 - [WordPress REST API docs][wp-rest-api-docs]
+- [WordPress source code][wp-source-code]
+- [WordPress forums][wp-forums]
 
 ## Table of Contents
 
@@ -94,9 +96,11 @@ TODO - VIDEO
 [wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
 [wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
 [wp-container]: https://hub.docker.com/_/wordpress
+[wp-forums]: https://wordpress.com/forums/
 [wp-rest-api-docs]: https://developer.wordpress.org/rest-api/reference/
 [wp-rn]: https://wordpress.org/news/category/releases/
 [wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
+[wp-source-code]: https://github.com/WordPress/wordpress-develop
 [wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
 [wp-xmlrpc]: https://developer.wordpress.org/apis/xml-rpc/
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
