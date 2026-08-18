@@ -24,6 +24,8 @@ Table of Contents
 - [Python docs][python]
 - [w3schools]
 - [Python pass-by-value-reference][python-pbvr]
+- [Python all vars are global-ish][python-globals]?
+- [Python XML Processing][python-xml] with `xml.etree`
 
 ## Collections
 
@@ -103,7 +105,9 @@ The [docs][pylint-docs] are great and easily searchable too.
 [python-docs-asyncio]: https://docs.python.org/3/library/asyncio-task.html#creating-tasks
 [python-docs-exceptions]: https://docs.python.org/3/tutorial/errors.html
 [python-docs-exc-notes]: https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes
+[python-globals]: https://docs.python.org/3/faq/programming.html#what-are-the-rules-for-local-and-global-variables-in-python
 [python-pbvr]: https://nedbatchelder.com/text/names
+[python-xml]: https://docs.python.org/3/library/xml.etree.elementtree.html
 [aiohttp-docs]: https://docs.aiohttp.org/en/stable/client.html
 [aiohttp-repo]: https://github.com/aio-libs/aiohttp
 [bandit]: https://github.com/PyCQA/bandit
