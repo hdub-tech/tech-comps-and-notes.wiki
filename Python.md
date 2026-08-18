@@ -8,9 +8,11 @@ Table of Contents
   - [Exceptions](#exceptions)
     - [Chain multiple in `except`](#chain-multiple-in-except)
     - [Add Notes with `e.add_note`](#add-notes-with-eadd_note)
-  - [Concurrency / asyncio](#concurrency-asyncio)
-    - [Tasks start immediately](#tasks-start-immediately)
-    - [Pausing a running loop](#pausing-a-running-loop)
+  - [Concurrency](#concurrency)
+    - [aiohttp](#aiohttp)
+    - [asyncio](#asyncio)
+        - [Tasks start immediately](#tasks-start-immediately)
+        - [Pausing a running loop](#pausing-a-running-loop)
   - [Linters / Code formatters](#linters-code-formatters)
     - [Pylint](#pylint)
       - [Symilar](#symilar)
@@ -21,6 +23,7 @@ Table of Contents
 
 - [Python docs][python]
 - [w3schools]
+- [Python pass-by-value-reference][python-pbvr]
 
 ## Collections
 
@@ -42,9 +45,15 @@ Table of Contents
 
 https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes 
 
-## Concurrency / asyncio
+## Concurrency
 
-### Tasks start immediately
+### aiohttp
+
+[aiohttp client docs][aiohttp-docs] and [aiohttp github repo][aiohttp-repo].
+
+### asyncio
+
+#### Tasks start immediately
 
 :shaking_face: 
 
@@ -63,7 +72,7 @@ The response that made me go Ohhhhhh:
 
 And from there I was able to make [this code][hdub-tech-bxr-coros] work.
 
-### Pausing a running loop
+#### Pausing a running loop
 
 When I was working on [Brute-XMLRPC][hdub-tech-bxr], before I implemented batching by count, I wanted to pause the running loop every random number of minutes. From what I can tell, that doesn't seem do-able "out of the box". I did stumble on [m2farzan's asyncio pause/resume gist][m2farzan-gist] and think it might actually be do-able, but it seemed like more of a lift than was necessary.
 
@@ -94,6 +103,9 @@ The [docs][pylint-docs] are great and easily searchable too.
 [python-docs-asyncio]: https://docs.python.org/3/library/asyncio-task.html#creating-tasks
 [python-docs-exceptions]: https://docs.python.org/3/tutorial/errors.html
 [python-docs-exc-notes]: https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes
+[python-pbvr]: https://nedbatchelder.com/text/names
+[aiohttp-docs]: https://docs.aiohttp.org/en/stable/client.html
+[aiohttp-repo]: https://github.com/aio-libs/aiohttp
 [bandit]: https://github.com/PyCQA/bandit
 [bandit-docs]: https://bandit.readthedocs.io/en/latest/
 [Black]: https://github.com/psf/black
