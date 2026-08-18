@@ -13,6 +13,8 @@ Table of Contents
     - [Pausing a running loop](#pausing-a-running-loop)
   - [Linters / Code formatters](#linters-code-formatters)
     - [Pylint](#pylint)
+      - [Symilar](#symilar)
+    - [Bandit](#bandit)
     - [Black](#black)
 
 ## Quick Resources
@@ -76,6 +78,10 @@ On my first foray into Python, I decided I needed a linter to keep me in line. A
 
 The [docs][pylint-docs] are great and easily searchable too.
 
+### Bandit
+
+[PyCQA/bandit][bandit] is a tool designed to find common security issues in Python code. Docs are [HERE][bandit-docs].
+
 ### Black
 
 [Black] is a CODE FORMATTER, not a linter. I decided against this, because I kind of wanted to do the work myself for now, as a Python newb.
@@ -88,6 +94,8 @@ The [docs][pylint-docs] are great and easily searchable too.
 [python-docs-asyncio]: https://docs.python.org/3/library/asyncio-task.html#creating-tasks
 [python-docs-exceptions]: https://docs.python.org/3/tutorial/errors.html
 [python-docs-exc-notes]: https://docs.python.org/3/tutorial/errors.html#enriching-exceptions-with-notes
+[bandit]: https://github.com/PyCQA/bandit
+[bandit-docs]: https://bandit.readthedocs.io/en/latest/
 [Black]: https://github.com/psf/black
 [m2farzan-gist]: https://github.com/m2-farzan/asyncio-pause-resume
 [pylint]: https://github.com/pylint-dev/pylint
