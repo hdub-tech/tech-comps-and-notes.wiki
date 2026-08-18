@@ -1,11 +1,9 @@
 # Python
 
-- [Python docs][python]
-- [w3schools]
-
 Table of Contents
 
 - [Python](#python)
+  - [Quick Resources](#quick-resources)
   - [Collections](#collections)
   - [Exceptions](#exceptions)
     - [Chain multiple in `except`](#chain-multiple-in-except)
@@ -16,6 +14,11 @@ Table of Contents
   - [Linters / Code formatters](#linters-code-formatters)
     - [Pylint](#pylint)
     - [Black](#black)
+
+## Quick Resources
+
+- [Python docs][python]
+- [w3schools]
 
 ## Collections
 
@@ -66,7 +69,7 @@ When I was working on [Brute-XMLRPC][hdub-tech-bxr], before I implemented batchi
 
 ### Pylint
 
-On my first foray into Python, I decided I needed a linter to keep my in line. After asking Copilot what some of the options were, I went with [pylint] for basically two reasons: 
+On my first foray into Python, I decided I needed a linter to keep me in line. After asking Copilot what some of the options were, I went with [pylint] for basically two reasons: 
 
 - Easy to set-up
 - Strict
@@ -78,6 +81,7 @@ The [docs][pylint-docs] are great and easily searchable too.
 [Black] is a CODE FORMATTER, not a linter. I decided against this, because I kind of wanted to do the work myself for now, as a Python newb.
 
 <!-- Links -->
+[hdub-tech-bxr]: https://github.com/hdub-tech/Brute-XMLRPC-fork/
 [hdub-tech-bxr-coros]: https://github.com/hdub-tech/Brute-XMLRPC-fork/commit/8bceab9e5987d34fade3c891e37fecbf809a6cfd
 [python]: https://github.com/python/cpython/tree/main
 [python-docs]: https://docs.python.org/3/library/index.html
