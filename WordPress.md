@@ -3,7 +3,9 @@
 A collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC] (If this tool was something you were looking for, you might find [my fork of it][hdub-tech/Brute-XMLRPC-fork] more useful (at the time of writing) as it has a bunch of fixes and added features...that I'm in the process of PR'ing back).
 
 - [WordPress release notes][wp-rn] - great place to get confirmation on when things happened in what versions. NOTE: sometimes the final release page does NOT list something added, but you can find it in an RC or beta release note. (Observed in 3.5 with [XML-RPC being enabled by default][wp-3.5-b1-rn]).
+- [WordPress trac by milestone][wp-trac-milestone]: Also useful for `trac`king down when/where things were fixed.
 - [WordPress REST API docs][wp-rest-api-docs]
+- [WordPress XML-RPC docs][wp-xmlrpc] and the [old docs][wp-xmlrpc-old].
 - [WordPress source code][wp-source-code]
 - [WordPress forums][wp-forums]
 - [WordPress CVEs][nist-wp]
@@ -90,6 +92,8 @@ TODO - VIDEO
 - [Cloudflare write-up on Brute Force Amplification attack][cloudflare-wp-bf-attack]
 - [Sucuri XML-RPC amplification attack and prevention blog post][sucuri-xmlrpc]
 - [Kinsta blog post on XML-RPC][kinsta-xmlrpc], which is where I first saw the "_xml-rpc enabled by default since 3.5_" (and then confirmed it in the [WordPress 3.5 beta 1 Release Notes][wp-3.5-b1-rn])
+- [Zscaler blog on malware exploiting Wordpress][zscaler-wp-malware] using pingback
+- [Windshock Blog on WordPress vulnerabilities and mitigations][windshock-wp-vulns-mitigations]
 
 <!-- Links -->
 [trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
@@ -111,8 +115,10 @@ TODO - VIDEO
 [wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
 [wp-source-code]: https://github.com/WordPress/wordpress-develop
 [wp-trac-getub]: https://core.trac.wordpress.org/ticket/7130
+[wp-trac-milestone]: https://core.trac.wordpress.org/query?milestone=2.5.1&resolution=fixed&status=closed&order=component&desc=1
 [wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
 [wp-xmlrpc]: https://developer.wordpress.org/apis/xml-rpc/
+[wp-xmlrpc-old]: https://codex.wordpress.org/XML-RPC_WordPress_API
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
 [cloudflare-wp-bf-attack]: https://blog.cloudflare.com/a-look-at-the-new-wordpress-brute-force-amplification-attack/
 [hacktricks-wp]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
@@ -120,4 +126,6 @@ TODO - VIDEO
 [kinsta-xmlrpc]: https://kinsta.com/blog/xmlrpc-php/
 [nist-wp]: https://nvd.nist.gov/vuln/search#/nvd/home?cpeFilterMode=cpe&cpeName=cpe:2.3:a:wordpress:wordpress:-:*:*:*:*:*:*:*&resultType=records
 [redhat-rootless-podman]: https://www.redhat.com/en/blog/rootless-podman
+[windshock-wp-vulns-mitigations]: https://windshock.github.io/en/post/2025-03-28-xml-rpc-security-vulnerabilities-analysis-and-mitigation-strategies/
 [wpxploit]: https://github.com/VigneshSahoo/wpxploit
+[zscaler-wp-malware]: https://www.zscaler.com/blogs/security-research/malware-leveraging-xml-rpc-vulnerability-exploit-wordpress-sites
