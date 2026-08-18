@@ -1,17 +1,11 @@
 # WordPress
 
-A collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC] (If this tool was something you were looking for, you might find [my fork of it][hdub-tech/Brute-XMLRPC-fork] more useful (at the time of writing) as it has a bunch of fixes and added features...that I'm in the process of PR'ing back).
+> [!NOTE]
+> _This is just a collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC] (If this tool was something you were looking for, you might find [my fork of it][hdub-tech/Brute-XMLRPC-fork] more useful (at the time of writing) as it has a bunch of fixes and added features...that I'm in the process of PR'ing back)._
 
-- [WordPress release notes][wp-rn] - great place to get confirmation on when things happened in what versions. NOTE: sometimes the final release page does NOT list something added, but you can find it in an RC or beta release note. (Observed in 3.5 with [XML-RPC being enabled by default][wp-3.5-b1-rn]).
-- [WordPress trac by milestone][wp-trac-milestone]: Also useful for `trac`king down when/where things were fixed.
-- [WordPress REST API docs][wp-rest-api-docs]
-- [WordPress XML-RPC docs][wp-xmlrpc] and the [old docs][wp-xmlrpc-old].
-- [WordPress source code][wp-source-code]
-- [WordPress forums][wp-forums]
-- [WordPress CVEs][nist-wp]
+# Table of Contents
 
-## Table of Contents
-
+* [Bookmarks](#bookmarks)
 * [REST API](#rest-api)
     * [Listing Users](#listing-users)
         * [First admin always returns?](#first-admin-always-returns)
@@ -20,6 +14,16 @@ A collection of notes, particularly stemming from my work enhancing [trixsec/Bru
     * [Containers](#containers)
     * [Brute-XMLRPC](#brute-xmlrpc)
 * [Resources](#resources)
+
+# Bookmarks
+
+- [WordPress release notes][wp-rn] - great place to get confirmation on when things happened in what versions. NOTE: sometimes the final release page does NOT list something added, but you can find it in an RC or beta release note. (Observed in 3.5 with [XML-RPC being enabled by default][wp-3.5-b1-rn]).
+- [WordPress trac by milestone][wp-trac-milestone] - Also useful for `trac`king down when/where things were fixed.
+- [WordPress REST API docs][wp-rest-api-docs]
+- [WordPress XML-RPC docs][wp-xmlrpc] and the [old docs][wp-xmlrpc-old].
+- [WordPress source code][wp-source-code]
+- [WordPress forums][wp-forums]
+- [WordPress CVEs][nist-wp]
 
 # REST API
 
@@ -75,7 +79,7 @@ TODO - VIDEO
 - [Official WordPress container][wp-container]
 - [H Dub WordPress compose files][hdub-tech-wp-containers] (used for testing with the Brute-XMLRPC tool)
 - If you run into an issue pulling the WordPress container about `there might not be enough IDs available in the namespace`, see [this issue in my vagrantfiles repo][hdub-tech-vagrantfiles18] and this [RedHat rootless Podman article][redhat-rootless-podman]
-- WordPress switched docker image from mariadb to mysql with 6.4.2 version of WordPress container.
+- NOTE: WordPress switched docker image from mariadb to mysql with 6.4.2 version of WordPress container.
 
 ## Brute-XMLRPC
 
@@ -83,8 +87,7 @@ TODO - VIDEO
 
 ## WPXploit
 
-[WPXploit] is referenced on the XML-RPC section of the [HackTricks wiki][hacktricks-wp]. It supports multi-threaded brute forcing of the XML-RPC API of WordPress **_without_** using the `wp.multicall` f
-
+[WPXploit] is referenced on the XML-RPC section of the [HackTricks wiki][hacktricks-wp]. It supports multi-threaded brute forcing of the XML-RPC API of WordPress **_without_** using the `wp.multicall` function.
 
 # Resources
 
