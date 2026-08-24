@@ -1,6 +1,10 @@
 ## Context
 
-I had the horror realization that I need to start interviewing soon, and I remembered that my memory sucks. SOMEONE is going to ask me my thoughts on AI, and I already knew my answer: It's super useful for increasing my speed at things, but I need to watch its output closely, because it does some junior dev things I don't like. The answer I wouldn't have off the top of mind is "give me some examples" - so that is what this page is for. Most of it isn't earth shattering, just little isms.
+_I had the horror realization that I need to start interviewing soon, and I remembered that my memory sucks. SOMEONE is going to ask me my thoughts on AI, and I already knew my answer: It's super useful for increasing my speed at things, but I need to watch its output closely, because it does some junior dev things I don't like. The answer I wouldn't have off the top of mind is "give me some examples" - so that is what this page is for. Most of it isn't earth shattering, just little isms._
+
+### Memories
+
+I've decided to just commit my user-level memories to my claude-vm, so you can see what bugs me there: https://github.com/hdub-tech/vagrantfiles/tree/main/claude/claude.defaults/memory
 
 ---
 ### Stop being so verbose on PR bodies
