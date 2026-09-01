@@ -13,6 +13,10 @@
 * [Tools](#tools)
     * [Containers](#containers)
     * [Brute-XMLRPC](#brute-xmlrpc)
+    * [WPScan](#wpscan)
+    * [Metasploit](#metasploit)
+    * [WPXploit](#wpxploit)
+    * [Comparisons](#comparisons)
 * [Resources](#resources)
 
 # Bookmarks
@@ -85,9 +89,39 @@ TODO - VIDEO
 
 [trixsec/Brute-XMLRPC] is a tool that can be used for brute force or multicall attacks against the WordPress XML-RPC feature. I found some issues with this tool. and a few things lacking, so I forked it to [hdub-tech/Brute-XMLRPC-fork], fixed/improved it, and plan to PR it back to the OG repo as soon as I can. Check out [the README][hdub-tech-bxr-readme] for how to use it.
 
+## WPScan
+
+```bash
+# For multicall, pre version 4.4
+wpscan --url URL --usernames LIST_OR_FILENAME --passwords LIST_OR_FILENAME --password-attack xmlrpc-multicall
+```
+
+## Metasploit
+
+```bash
+use auxillary/scanner/http/wordpress_multicall_creds
+# Don't add protocol to rhosts! (drop http/s)
+run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
+```
+
 ## WPXploit
 
 [WPXploit] is referenced on the XML-RPC section of the [HackTricks wiki][hacktricks-wp]. It supports multi-threaded brute forcing of the XML-RPC API of WordPress **_without_** using the `wp.multicall` function.
+
+## Comparisons
+
+| Feature | Brute-XMLRPC | WPScan | Metasploit | Additional Notes |
+| --- | --- | --- | --- | --- |
+| Version Detection | Only whether 4.4+ :shrug: | | | In BruteXMLRPC's defense, it just wants to know if multicall is supported. |
+| Speed (multicall, 5 users, 20k passwords) | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch. |
+| Speed (Brute Force)  | | | | |
+| Saves working user/pass? | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
+| Random Batch sizes | :heavy_check_mark: | | | |
+| Random sleeps | :heavy_check_mark: | | | |
+| Asks before Brute forcing? | :heavy_check_mark: | | :heavy_multiplication_x: | If I'm using a tool that I expect to make very few calls, I do NOT want it automatically deciding to |
+| Outputs tallies | multicall = match vs miss :heavy_check_mark:<br>brute force = totals only :shrug: | | | |
+| Asks before brute forcing | :heavy_check_mark: | | :heavy_multiplication_x:  | |
+| Enumerate user support? | 4.4+ only using `wp/v2/users` :shrug: | All versions, with author id brute forcing :heavy_check_mark: | | |
 
 # Resources
 
