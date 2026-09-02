@@ -117,7 +117,7 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 | --- | --- | --- | --- | --- |
 | Version Detection | Only whether 4.4+ :shrug: | Excellent :heavy_check_mark: | Excellent :heavy_check_mark: | In BruteXMLRPC's defense, it just wants to know if multicall is supported, and it detects enough to figure that out. |
 | Speed (multicall, 5 users, 20k passwords) | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch. |
-| Speed (Brute Force, 5 users, 20k passwords, single thread) | 115 minutes :scream: | 55 minutes BUT* :scream: | | *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed. |
+| Speed (Brute Force, 5 users, 20k passwords, single thread) | 115 minutes :scream: | 55 minutes BUT* :heavy_check_mark: | 65 minutes :shrug: | *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed. |
 | Saves working user/pass? | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
 | Skip/Warns with multicall on 4.4+? | :heavy_check_mark: | :heavy_multiplication_x: | | With WPScan, if you specify `--password-attack xmlrpc-multicall`, it will still use large multicall requests and doesn't warn "won't work" even if it detects WordPress as an unsupported version. |
 | Random Batch sizes | :heavy_check_mark: | | | |
