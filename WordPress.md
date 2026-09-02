@@ -110,16 +110,20 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 
 ## Comparisons
 
+> [!NOTE]
+> _Table built beginning of Sept 2026_
+
 | Feature | Brute-XMLRPC | WPScan | Metasploit | Additional Notes |
 | --- | --- | --- | --- | --- |
 | Version Detection | Only whether 4.4+ :shrug: | | | In BruteXMLRPC's defense, it just wants to know if multicall is supported. |
 | Speed (multicall, 5 users, 20k passwords) | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch. |
-| Speed (Brute Force)  | | | | |
+| Speed (Brute Force, 5 users, 20k passwords) | 115 minutes :scream: | | | |
 | Saves working user/pass? | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
+| Skips multicall on 4.4+? | :heavy_check_mark: | :heavy_multiplication_x: | | With WPScan, if you specify `--password-attack xmlrpc-multicall`, it will not warn you that it "won't work" even if it detects WordPress as an unsupported version. |
 | Random Batch sizes | :heavy_check_mark: | | | |
 | Random sleeps | :heavy_check_mark: | | | |
 | Asks before Brute forcing? | :heavy_check_mark: | | :heavy_multiplication_x: | If I'm using a tool that I expect to make very few calls, I do NOT want it automatically deciding to |
-| Outputs tallies | multicall = match vs miss :heavy_check_mark:<br>brute force = totals only :shrug: | | | |
+| Outputs tallies | multicall: match vs miss :heavy_check_mark:<br>brute force: totals only :shrug: | multicall: batch count only :heavy_multiplication_x:<BR>brute force: totals only :shrug: | | |
 | Asks before brute forcing | :heavy_check_mark: | | :heavy_multiplication_x:  | |
 | Enumerate user support? | 4.4+ only using `wp/v2/users` :shrug: | All versions, with author id brute forcing :heavy_check_mark: | | |
 
