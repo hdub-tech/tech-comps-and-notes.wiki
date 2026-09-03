@@ -1,7 +1,7 @@
 # WordPress
 
 > [!NOTE]
-> _This is just a collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC] (If this tool was something you were looking for, you might find [my fork of it][hdub-tech/Brute-XMLRPC-fork] more useful (at the time of writing) as it has a bunch of fixes and added features...that I'm in the process of PR'ing back)._
+> _This is just a collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC]._
 
 # Table of Contents
 
@@ -16,7 +16,7 @@
     * [WPScan](#wpscan)
     * [Metasploit](#metasploit)
     * [WPXploit](#wpxploit)
-    * [Comparisons](#comparisons)
+    * [COMPARISONS](#comparisons)
 * [Resources](#resources)
 
 # Bookmarks
@@ -87,7 +87,7 @@ TODO - VIDEO
 
 ## Brute-XMLRPC
 
-[trixsec/Brute-XMLRPC] is a tool that can be used for brute force or multicall attacks against the WordPress XML-RPC feature. I found some issues with this tool. and a few things lacking, so I forked it to [hdub-tech/Brute-XMLRPC-fork], fixed/improved it, and plan to PR it back to the OG repo as soon as I can. Check out [the README][hdub-tech-bxr-readme] for how to use it.
+[trixsec/Brute-XMLRPC] is a tool that can be used for brute force or multicall attacks against the WordPress XML-RPC feature. I found some issues with this tool, and a few things lacking, so I forked it to [hdub-tech/Brute-XMLRPC-fork], fixed/improved it, and PR'ed it back to the OG repo. I opened some issues in my fork which I plan to fix in the hopefully near future.
 
 ## WPScan
 
@@ -108,7 +108,7 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 
 [WPXploit] is referenced on the XML-RPC section of the [HackTricks wiki][hacktricks-wp]. It supports multi-threaded brute forcing of the XML-RPC API of WordPress **_without_** using the `wp.multicall` function.
 
-## Comparisons
+## COMPARISONS
 
 > [!NOTE]
 > _Table built beginning of Sept 2026_
