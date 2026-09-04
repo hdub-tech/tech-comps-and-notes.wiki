@@ -36,6 +36,7 @@
 >   - 4.4: [REST API added][wp-4.4-rn]
 >   - 4.7: [`list_users` added to REST API][wp-4.7-rn] and _intentionally_ has an unauth version which lists users which have made public posts. _It appears the first admin user will be returned in this list regardless of if the public "Welcome to WordPress" post is made Private or Deleted!_
 >   - [REST API docs][wp-rest-api-docs]
+>     - [How-to find REST API][wp-discovery]
 
 The [WordPress 4.4 Release Notes][wp-4.4-rn] mention the addition of the REST API Infrastructure.
 <details><summary><i>Expand to see release note snippet</i></summary>
@@ -69,21 +70,23 @@ TODO - VIDEO
 > [!IMPORTANT]
 > Key Takeaways:
 >   - 1.5.0: First - XML-RPC exists
->   - 2.6.0: [`wp.getUsersBlogs` added][wp-getub-added] (not in 2.5.1 as the [trac ticket says][wp-trac-getUB]
+>   - 2.6.0: [`wp.getUsersBlogs` added][wp-getub-added] (not in 2.5.1 as the [trac ticket says][wp-trac-getUB])
 >   - 3.5: XML-RPC is [enabled by default][wp-3.5-b1-rn].
 >   - 4.4: XML-RPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
 
 - [WordPress XML-RPC docs][wp-xmlrpc]
-- Functional request body can be found in [my gist][hdub-text-xmlrpc-request] (credit to pentest friend for supplying).
+- Functional request body can be found in [my gist][hdub-tech-xmlrpc-request] (credit to pentest friend for supplying).
 
 # Tools
 
 ## Containers
 
 - [Official WordPress container][wp-container]
+  - NOTE: WordPress switched docker image from mariadb to mysql with 6.4.2 version of WordPress container.
 - [H Dub WordPress compose files][hdub-tech-wp-containers] (used for testing with the Brute-XMLRPC tool)
-- If you run into an issue pulling the WordPress container about `there might not be enough IDs available in the namespace`, see [this issue in my vagrantfiles repo][hdub-tech-vagrantfiles18] and this [RedHat rootless Podman article][redhat-rootless-podman]
-- NOTE: WordPress switched docker image from mariadb to mysql with 6.4.2 version of WordPress container.
+
+> [!WARNING]
+> _If you run into an issue pulling the WordPress container about `there might not be enough IDs available in the namespace`, you might need to update the username in `/etc/sub[ug]id`. See this [RedHat rootless Podman article][redhat-rootless-podman] and [this issue in my vagrantfiles repo][hdub-tech-vagrantfiles18]._
 
 ## Brute-XMLRPC
 
@@ -119,12 +122,12 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 | Speed (multicall, 5 users, 20k passwords) | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch. |
 | Speed (Brute Force, 5 users, 20k passwords, single thread) | 115 minutes :scream: | 55 minutes BUT* :heavy_check_mark: | 65 minutes :shrug: | *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed. |
 | Saves working user/pass? | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
-| Skip/Warns with multicall on 4.4+? | :heavy_check_mark: | :heavy_multiplication_x: | | With WPScan, if you specify `--password-attack xmlrpc-multicall`, it will still use large multicall requests and doesn't warn "won't work" even if it detects WordPress as an unsupported version. |
-| Random Batch sizes | :heavy_check_mark: | | | |
-| Random sleeps | :heavy_check_mark: | | | |
-| Asks before Brute forcing? | :heavy_check_mark: | | :heavy_multiplication_x: | When using a tool that I expect to make very few calls, I do NOT want it automatically deciding to spam. |
-| Outputs tallies | multicall: match vs miss :heavy_check_mark:<br>brute force: totals only :shrug: | multicall: batch count only :heavy_multiplication_x:<BR>brute force: totals only :shrug: | | |
-| Enumerate user support? | 4.4+ only using `wp/v2/users` :shrug: | All versions, with author id brute forcing :heavy_check_mark: | | |
+| Skip/Warns with multicall on 4.4+? | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | - BruteXMLRPC skips multicall prompt, offers brute force prompt<BR>- WPScan takes `--password-attack xmlrpc-multicall` literally, and it will still use large multicall requests and doesn't warn that it "won't work" even if it detects WordPress as an unsupported version<BR>- Metasploit drops CHUNKSIZE to 1, and spams |
+| Random Batch sizes | multicall: 1300-1500<BR>brute force: 900-1100<BR>:heavy_check_mark: | fixed, user specified, default 500 :heavy_multiplication_x:  | fixed, user specified, default 1500 :heavy_multiplication_x: | |
+| Random sleeps | 15-30 seconds :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | |
+| Asks before Brute forcing on 4.4+? | :heavy_check_mark: | N/A | :heavy_multiplication_x: | WPScan runs batched multicall attack even if it "won't work". Metasploit recognizes batches won't work and automatically switches to a brute force attack with single calls. |
+| Outputs tallies | multicall: match vs miss :heavy_check_mark:<br>brute force: totals only :shrug: | multicall: batch count only :heavy_multiplication_x:<BR>brute force: totals only :shrug: | :heavy_multiplication_x: | |
+| Enumerate user support? | 4.4+ only using `wp/v2/users` :shrug: | All versions, with author id brute forcing :heavy_check_mark: | :heavy_multiplication_x: | |
 
 # Resources
 
@@ -148,6 +151,7 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 [wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
 [wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
 [wp-container]: https://hub.docker.com/_/wordpress
+[wp-discovery]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#discovering-the-api
 [wp-forums]: https://wordpress.com/forums/
 [wp-getub-added]: https://github.com/WordPress/wordpress-develop/blob/2.6.0/xmlrpc.php#L319-L323
 [wp-rest-api-docs]: https://developer.wordpress.org/rest-api/reference/
