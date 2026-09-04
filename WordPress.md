@@ -84,6 +84,7 @@ TODO - VIDEO
 - [Official WordPress container][wp-container]
   - NOTE: WordPress switched docker image from mariadb to mysql with 6.4.2 version of WordPress container.
 - [H Dub WordPress compose files][hdub-tech-wp-containers] (used for testing with the Brute-XMLRPC tool)
+- [Docksal] / [Docksal WordPress][docksal-bp-wp] - Seems to be a fixed WordPress version. Was used for testing some of the Metasploit WordPress modules.
 
 > [!WARNING]
 > _If you run into an issue pulling the WordPress container about `there might not be enough IDs available in the namespace`, you might need to update the username in `/etc/sub[ug]id`. See this [RedHat rootless Podman article][redhat-rootless-podman] and [this issue in my vagrantfiles repo][hdub-tech-vagrantfiles18]._
@@ -121,8 +122,8 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 | **Version Detection** | Only whether 4.4+ :shrug: | Excellent :heavy_check_mark: | Excellent :heavy_check_mark: | In BruteXMLRPC's defense, it just wants to know if multicall is supported, and it detects enough to figure that out. |
 | **Speed (multicall, 5 users, 20k passwords)** | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch to prevent memory and timeout issues. |
 | **Speed (Brute Force, 5 users, 20k passwords, single thread)** | 115 minutes :scream: | 55 minutes BUT* :heavy_check_mark: | 65 minutes :shrug: | *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed. |
-| **Saves working user/pass?** | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
-| **Skip/Warns with multicall on 4.4+?** | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | - BruteXMLRPC skips multicall prompt, offers brute force prompt<BR>- WPScan takes `--password-attack xmlrpc-multicall` literally, and it will still use large multicall requests and doesn't warn that it "won't work" even if it detects WordPress as an unsupported version<BR>- Metasploit warns, drops CHUNKSIZE to 1, and immediately spams |
+| **Output successful user/pass** | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
+| **Skip/Warns with multicall on 4.4+** | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | - BruteXMLRPC skips multicall prompt, offers brute force prompt<BR>- WPScan takes `--password-attack xmlrpc-multicall` literally, and it will still use large multicall requests and doesn't warn that it "won't work" even if it detects WordPress as an unsupported version<BR>- Metasploit warns, drops CHUNKSIZE to 1, and immediately spams |
 | **Random Batch sizes** | multicall: 1300-1500<BR>brute force: 900-1100<BR>:heavy_check_mark: | fixed, user specified, default 500 :heavy_multiplication_x:  | fixed, user specified, default 1500 :heavy_multiplication_x: | |
 | **Random sleeps** | 15-30 seconds :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | |
 | **Asks before Brute forcing on 4.4+?** | :heavy_check_mark: | N/A | :heavy_multiplication_x: | WPScan runs batched multicall attack even if it "won't work". Metasploit recognizes batches won't work and automatically switches to a brute force attack with single calls. |
@@ -165,6 +166,8 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 [wp-xmlrpc-old]: https://codex.wordpress.org/XML-RPC_WordPress_API
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
 [cloudflare-wp-bf-attack]: https://blog.cloudflare.com/a-look-at-the-new-wordpress-brute-force-amplification-attack/
+[docksal]:       https://docksal.io
+[docksal-bp-wp]: https://github.com/docksal/boilerplate-wordpress 
 [hacktricks-wp]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
 [sucuri-xmlrpc]: https://blog.sucuri.net/2015/10/brute-force-amplification-attacks-against-wordpress-xmlrpc.html#comment-6841
 [kinsta-xmlrpc]: https://kinsta.com/blog/xmlrpc-php/
