@@ -16,7 +16,7 @@
     * [WPScan](#wpscan)
     * [Metasploit](#metasploit)
     * [WPXploit](#wpxploit)
-    * [COMPARISONS](#comparisons)
+    * [Attack tool comparisons](#attack-tool-comparisons)
 * [Resources](#resources)
 
 # Bookmarks
@@ -111,7 +111,7 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 
 [WPXploit] is referenced on the XML-RPC section of the [HackTricks wiki][hacktricks-wp]. It supports multi-threaded brute forcing of the XML-RPC API of WordPress **_without_** using the `wp.multicall` function.
 
-## COMPARISONS
+## Attack tool comparisons
 
 > [!NOTE]
 > _Table built beginning of Sept 2026_
@@ -119,7 +119,7 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 | Feature | Brute-XMLRPC | WPScan | Metasploit | Additional Notes |
 | --- | --- | --- | --- | --- |
 | **Version Detection** | Only whether 4.4+ :shrug: | Excellent :heavy_check_mark: | Excellent :heavy_check_mark: | In BruteXMLRPC's defense, it just wants to know if multicall is supported, and it detects enough to figure that out. |
-| **Speed (multicall, 5 users, 20k passwords)** | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch. |
+| **Speed (multicall, 5 users, 20k passwords)** | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch to prevent memory and timeout issues. |
 | **Speed (Brute Force, 5 users, 20k passwords, single thread)** | 115 minutes :scream: | 55 minutes BUT* :heavy_check_mark: | 65 minutes :shrug: | *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed. |
 | **Saves working user/pass?** | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
 | **Skip/Warns with multicall on 4.4+?** | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | - BruteXMLRPC skips multicall prompt, offers brute force prompt<BR>- WPScan takes `--password-attack xmlrpc-multicall` literally, and it will still use large multicall requests and doesn't warn that it "won't work" even if it detects WordPress as an unsupported version<BR>- Metasploit warns, drops CHUNKSIZE to 1, and immediately spams |
