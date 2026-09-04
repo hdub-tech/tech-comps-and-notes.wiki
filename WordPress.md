@@ -118,16 +118,16 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 
 | Feature | Brute-XMLRPC | WPScan | Metasploit | Additional Notes |
 | --- | --- | --- | --- | --- |
-| Version Detection | Only whether 4.4+ :shrug: | Excellent :heavy_check_mark: | Excellent :heavy_check_mark: | In BruteXMLRPC's defense, it just wants to know if multicall is supported, and it detects enough to figure that out. |
-| Speed (multicall, 5 users, 20k passwords) | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch. |
-| Speed (Brute Force, 5 users, 20k passwords, single thread) | 115 minutes :scream: | 55 minutes BUT* :heavy_check_mark: | 65 minutes :shrug: | *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed. |
-| Saves working user/pass? | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
-| Skip/Warns with multicall on 4.4+? | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | - BruteXMLRPC skips multicall prompt, offers brute force prompt<BR>- WPScan takes `--password-attack xmlrpc-multicall` literally, and it will still use large multicall requests and doesn't warn that it "won't work" even if it detects WordPress as an unsupported version<BR>- Metasploit drops CHUNKSIZE to 1, and spams |
-| Random Batch sizes | multicall: 1300-1500<BR>brute force: 900-1100<BR>:heavy_check_mark: | fixed, user specified, default 500 :heavy_multiplication_x:  | fixed, user specified, default 1500 :heavy_multiplication_x: | |
-| Random sleeps | 15-30 seconds :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | |
-| Asks before Brute forcing on 4.4+? | :heavy_check_mark: | N/A | :heavy_multiplication_x: | WPScan runs batched multicall attack even if it "won't work". Metasploit recognizes batches won't work and automatically switches to a brute force attack with single calls. |
-| Outputs tallies | multicall: match vs miss :heavy_check_mark:<br>brute force: totals only :shrug: | multicall: batch count only :heavy_multiplication_x:<BR>brute force: totals only :shrug: | :heavy_multiplication_x: | |
-| Enumerate user support? | 4.4+ only using `wp/v2/users` :shrug: | All versions, with author id brute forcing :heavy_check_mark: | :heavy_multiplication_x: | |
+| **Version Detection** | Only whether 4.4+ :shrug: | Excellent :heavy_check_mark: | Excellent :heavy_check_mark: | In BruteXMLRPC's defense, it just wants to know if multicall is supported, and it detects enough to figure that out. |
+| **Speed (multicall, 5 users, 20k passwords)** | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch. |
+| **Speed (Brute Force, 5 users, 20k passwords, single thread)** | 115 minutes :scream: | 55 minutes BUT* :heavy_check_mark: | 65 minutes :shrug: | *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed. |
+| **Saves working user/pass?** | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
+| **Skip/Warns with multicall on 4.4+?** | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | - BruteXMLRPC skips multicall prompt, offers brute force prompt<BR>- WPScan takes `--password-attack xmlrpc-multicall` literally, and it will still use large multicall requests and doesn't warn that it "won't work" even if it detects WordPress as an unsupported version<BR>- Metasploit drops CHUNKSIZE to 1, and spams |
+| **Random Batch sizes** | multicall: 1300-1500<BR>brute force: 900-1100<BR>:heavy_check_mark: | fixed, user specified, default 500 :heavy_multiplication_x:  | fixed, user specified, default 1500 :heavy_multiplication_x: | |
+| **Random sleeps** | 15-30 seconds :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | |
+| **Asks before Brute forcing on 4.4+?** | :heavy_check_mark: | N/A | :heavy_multiplication_x: | WPScan runs batched multicall attack even if it "won't work". Metasploit recognizes batches won't work and automatically switches to a brute force attack with single calls. |
+| **Outputs tallies** | multicall: match vs miss :heavy_check_mark:<br>brute force: totals only :shrug: | multicall: batch count only :heavy_multiplication_x:<BR>brute force: totals only :shrug: | :heavy_multiplication_x: | |
+| **Enumerate user support?** | 4.4+ only using `wp/v2/users` :shrug: | All versions, with author id brute forcing :heavy_check_mark: | :heavy_multiplication_x: | |
 
 # Resources
 
