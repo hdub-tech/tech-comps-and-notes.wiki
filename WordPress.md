@@ -12,20 +12,23 @@
 * [XML-RPC](#xml-rpc)
 * [Tools](#tools)
     * [Containers](#containers)
-    * [Brute-XMLRPC](#brute-xmlrpc)
-    * [WPScan](#wpscan)
-    * [Metasploit](#metasploit)
-    * [WPXploit](#wpxploit)
     * [Attack tool comparisons](#attack-tool-comparisons)
-* [Resources](#resources)
+        * [Brute-XMLRPC](#brute-xmlrpc)
+        * [WPScan](#wpscan)
+        * [Metasploit](#metasploit)
+        * [WPXploit](#wpxploit)
+* [For Defenders](#for-defenders)
+* [Additional Resources](#addditional-resources)
 
 # Bookmarks
 
-- [WordPress release notes][wp-rn] - great place to get confirmation on when things happened in what versions. NOTE: sometimes the final release page does NOT list something added, but you can find it in an RC or beta release note. (Observed in 3.5 with [XML-RPC being enabled by default][wp-3.5-b1-rn]).
-- [WordPress trac by milestone][wp-trac-milestone] - Also useful for `trac`king down when/where things were fixed.
+My most referenced resources while working with WordPress.
+
 - [WordPress REST API docs][wp-rest-api-docs]
 - [WordPress XML-RPC docs][wp-xmlrpc] and the [old docs][wp-xmlrpc-old].
 - [WordPress source code][wp-source-code]
+- [WordPress release notes][wp-rn] - great place to get confirmation on when things happened in what versions. NOTE: sometimes the final release page does NOT list something added, but you can find it in an RC or beta release note. (Observed in 3.5 with [XML-RPC being enabled by default][wp-3.5-b1-rn]).
+- [WordPress trac by milestone][wp-trac-milestone] - Also useful for `trac`king down when/where things were fixed.
 - [WordPress forums][wp-forums]
 - [WordPress CVEs][nist-wp]
 
@@ -69,9 +72,9 @@ TODO - VIDEO
 
 > [!IMPORTANT]
 > Key Takeaways:
->   - 1.5.0: First - XML-RPC exists
->   - 2.6.0: [`wp.getUsersBlogs` added][wp-getub-added] (not in 2.5.1 as the [trac ticket says][wp-trac-getUB])
->   - 3.5: XML-RPC is [enabled by default][wp-3.5-b1-rn].
+>   - 1.5.0: First - XML-RPC exists, `blogger.getUsersBlogs` exists
+>   - 2.6.0: [`wp.getUsersBlogs` added][wp-getub-added] (NOT in 2.5.1 as the [trac ticket says][wp-trac-getUB])
+>   - 3.5: XML-RPC is [enabled by default][wp-3.5-b1-rn]
 >   - 4.4: XML-RPC [multicall updated][wp-4.4-nerf-xmlrpc] to stop further auth attempts after an invalid one was detected.
 
 - [WordPress XML-RPC docs][wp-xmlrpc]
@@ -89,29 +92,6 @@ TODO - VIDEO
 > [!WARNING]
 > _If you run into an issue pulling the WordPress container about `there might not be enough IDs available in the namespace`, you might need to update the username in `/etc/sub[ug]id`. See this [RedHat rootless Podman article][redhat-rootless-podman] and [this issue in my vagrantfiles repo][hdub-tech-vagrantfiles18]._
 
-## Brute-XMLRPC
-
-[trixsec/Brute-XMLRPC] is a tool that can be used for brute force or multicall attacks against the WordPress XML-RPC feature. I found some issues with this tool, and a few things lacking, so I forked it to [hdub-tech/Brute-XMLRPC-fork], fixed/improved it, and PR'ed it back to the OG repo. I opened some issues in my fork which I plan to fix in the hopefully near future.
-
-## WPScan
-
-```bash
-# For multicall, pre version 4.4
-wpscan --url URL --usernames LIST_OR_FILENAME --passwords LIST_OR_FILENAME --password-attack xmlrpc-multicall
-```
-
-## Metasploit
-
-```bash
-use auxillary/scanner/http/wordpress_multicall_creds
-# Don't add protocol to rhosts! (drop http/s)
-run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
-```
-
-## WPXploit
-
-[WPXploit] is referenced on the XML-RPC section of the [HackTricks wiki][hacktricks-wp]. It supports multi-threaded brute forcing of the XML-RPC API of WordPress **_without_** using the `wp.multicall` function.
-
 ## Attack tool comparisons
 
 > [!NOTE]
@@ -121,7 +101,7 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 | --- | --- | --- | --- | --- |
 | **Version Detection** | Only whether 4.4+ :shrug: | Excellent :heavy_check_mark: | Excellent :heavy_check_mark: | In BruteXMLRPC's defense, it just wants to know if multicall is supported, and it detects enough to figure that out. |
 | **Speed (multicall, 5 users, 20k passwords)** | 28 minutes :scream: | 12 seconds :heavy_check_mark: | 15 seconds :heavy_check_mark: | In Brute-XMLRPC's defense, it is doing random sized batches, with sleeps in between each batch to prevent memory and timeout issues. |
-| **Speed (Brute Force, 5 users, 20k passwords, single thread)** | 115 minutes :scream: | 55 minutes BUT* :heavy_check_mark: | 65 minutes :shrug: | *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed. |
+| **Speed (Brute Force, 5 users, 20k passwords, single thread)** | 115 minutes :scream: | 55 minutes BUT* :heavy_check_mark: | 65-83 minutes :shrug: | - *WPScan consistently ended progress at the 64190th check at 61.60% with Total Requests in the summary being 64360 - pretty sure the brute force crashed.<BR>- Metasploit has speed setting 0 (slowest) to 5 (fastest) |
 | **Output successful user/pass** | Autowrites to `successful_logins.json` :heavy_check_mark: | Redirect stdout with `--output FILE` :shrug: | No loot / output options :heavy_multiplication_x: | |
 | **Skip/Warns with multicall on 4.4+** | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | - BruteXMLRPC skips multicall prompt, offers brute force prompt<BR>- WPScan takes `--password-attack xmlrpc-multicall` literally, and it will still use large multicall requests and doesn't warn that it "won't work" even if it detects WordPress as an unsupported version<BR>- Metasploit warns, drops CHUNKSIZE to 1, and immediately spams |
 | **Random Batch sizes** | multicall: 1300-1500<BR>brute force: 900-1100<BR>:heavy_check_mark: | fixed, user specified, default 500 :heavy_multiplication_x:  | fixed, user specified, default 1500 :heavy_multiplication_x: | |
@@ -130,7 +110,35 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 | **Outputs tallies** | multicall: match vs miss :heavy_check_mark:<br>brute force: totals only :shrug: | multicall: batch count only :heavy_multiplication_x:<BR>brute force: totals only :shrug: | :heavy_multiplication_x: | |
 | **Enumerate user support?** | 4.4+ only using `wp/v2/users` :shrug: | All versions, with author id brute forcing :heavy_check_mark: | :heavy_multiplication_x: | |
 
-# Resources
+### Brute-XMLRPC
+
+[trixsec/Brute-XMLRPC] is a tool that can be used for brute force or multicall attacks against the WordPress XML-RPC feature. I found some issues with this tool, and a few things lacking, so I forked it to [hdub-tech/Brute-XMLRPC-fork], fixed/improved it, and PR'ed it back to the OG repo. I opened some issues in my fork which I plan to fix in the hopefully near future.
+
+### WPScan
+
+```bash
+# For multicall, pre version 4.4
+wpscan --url URL --usernames LIST_OR_FILENAME --passwords LIST_OR_FILENAME --password-attack xmlrpc-multicall
+```
+
+### Metasploit
+
+```bash
+use auxillary/scanner/http/wordpress_multicall_creds
+# Don't add protocol to rhosts! (drop http/s)
+run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
+```
+
+### WPXploit
+
+[WPXploit] is referenced on the XML-RPC section of the [HackTricks wiki][hacktricks-wp]. It supports multi-threaded brute forcing of the XML-RPC API of WordPress **_without_** using the `wp.multicall` function.
+
+# For Defenders
+
+- [Enabling Two Step Authentication][wp-enable-2fa]
+- [Key Brute Force Attack defenses][wp-brute-force-defense]: Strong and unique passwords, enable 2FA, passkeys, rate-limiting, captcha, protect or disable XML-RPC, keep WordPress and all its components u pto date, add edge/WAF protections.
+
+# Additional Resources
 
 - The [HackTricks wiki][hacktricks-wp] has a BUNCH of info about how to (ab)use WordPress.
 - [Cloudflare write-up on Brute Force Amplification attack][cloudflare-wp-bf-attack]
@@ -138,6 +146,7 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 - [Kinsta blog post on XML-RPC][kinsta-xmlrpc], which is where I first saw the "_xml-rpc enabled by default since 3.5_" (and then confirmed it in the [WordPress 3.5 beta 1 Release Notes][wp-3.5-b1-rn])
 - [Zscaler blog on malware exploiting Wordpress][zscaler-wp-malware] using pingback
 - [Windshock Blog on WordPress vulnerabilities and mitigations][windshock-wp-vulns-mitigations]
+- [Discussion][xmlrpc-multicall] about "adding" multicall to XML-RPC protocol.
 
 <!-- Links -->
 [trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
@@ -151,8 +160,10 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 [wp-4.4-nerf-xmlrpc]: https://github.com/WordPress/wordpress-develop/commit/75ab50c
 [wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
 [wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
+[wp-brute-force-defense]: https://developer.wordpress.org/advanced-administration/security/brute-force/#key-defenses
 [wp-container]: https://hub.docker.com/_/wordpress
 [wp-discovery]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#discovering-the-api
+[wp-enable-2fa]: https://developer.wordpress.org/advanced-administration/security/mfa/
 [wp-forums]: https://wordpress.com/forums/
 [wp-getub-added]: https://github.com/WordPress/wordpress-develop/blob/2.6.0/xmlrpc.php#L319-L323
 [wp-rest-api-docs]: https://developer.wordpress.org/rest-api/reference/
@@ -175,4 +186,5 @@ run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
 [redhat-rootless-podman]: https://www.redhat.com/en/blog/rootless-podman
 [windshock-wp-vulns-mitigations]: https://windshock.github.io/en/post/2025-03-28-xml-rpc-security-vulnerabilities-analysis-and-mitigation-strategies/
 [wpxploit]: https://github.com/VigneshSahoo/wpxploit
+[xmlrpc-multicall]: https://web.archive.org/web/20060624230303/http://www.xmlrpc.com/discuss/msgReader$1208?mode=topic
 [zscaler-wp-malware]: https://www.zscaler.com/blogs/security-research/malware-leveraging-xml-rpc-vulnerability-exploit-wordpress-sites
