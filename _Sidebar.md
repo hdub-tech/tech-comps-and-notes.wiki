@@ -12,6 +12,7 @@
     * [[Molecule]] (_Ansible testing_)
 * [[Pentesting]]
   * [[Metasploit]]
+  * [[WordPress]]
 * [[Phishing]]
 * [[Policy]]
   * [[imPAC]]
@@ -33,5 +34,4 @@
       * [[SonicWall SMA 1000 Virtual Appliance]]
 * [[Random]]
   * [[Fi Series 3+ GPS dog collar]]
-  * [[WordPress]]
 
