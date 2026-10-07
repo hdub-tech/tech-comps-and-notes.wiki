@@ -1,7 +1,7 @@
 # WordPress
 
 > [!NOTE]
-> _This is just a collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC]._
+> _This is just a collection of notes, particularly stemming from my work enhancing [trixsec/Brute-XMLRPC], which I gave a talk about at [DC512] in Oct 2026 (slides [HERE][hdub-tech-dc512-slides])._
 
 # Table of Contents
 
@@ -157,42 +157,47 @@ run rhosts=$IP_OR_HOSTNAME rport=$PORT user_file=$FILENAME pass_file=$FILENAME
 - [Discussion][xmlrpc-multicall] about "adding" multicall to XML-RPC protocol.
 
 <!-- Links -->
-[trixsec/Brute-XMLRPC]: https://github.com/TrixSec/Brute-XMLRPC
+<!-- my stuff -->
+[trixsec/Brute-XMLRPC]:        https://github.com/TrixSec/Brute-XMLRPC
 [hdub-tech/Brute-XMLRPC-fork]: https://github.com/hdub-tech/Brute-XMLRPC-fork
-[hdub-tech-bxr-readme]: https://github.com/hdub-tech/Brute-XMLRPC-fork/blob/main/README.md
-[hdub-tech-vagrantfiles18]: https://github.com/hdub-tech/vagrantfiles/issues/18
-[hdub-tech-wp-containers]: https://github.com/hdub-tech/tech-comps-and-notes/tree/main/containers/wordpress
-[hdub-tech-xmlrpc-request]: https://gist.github.com/hdub-tech/c4d28ce321282de429f86df6bc1d554f
-[wp-3.5-b1-rn]: https://wordpress.org/news/2012/09/wordpress-3-5-beta-1/
-[wp-4.4-rn]: https://wordpress.org/news/2015/12/clifford/
-[wp-4.4-nerf-xmlrpc]: https://github.com/WordPress/wordpress-develop/commit/75ab50c
-[wp-4.7-rn]: https://wordpress.org/news/2016/12/vaughan/
-[wp-4.7-list-users]: https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
+[hdub-tech-bxr-readme]:        https://github.com/hdub-tech/Brute-XMLRPC-fork/blob/main/README.md
+[hdub-tech-dc512-slides]:      https://github.com/hdub-tech/hdub-tech/blob/main/talks/meetups/dc512/2026-10/wordpress-xmlrpc-rabbithole.pdf
+[hdub-tech-vagrantfiles18]:    https://github.com/hdub-tech/vagrantfiles/issues/18
+[hdub-tech-wp-containers]:     https://github.com/hdub-tech/tech-comps-and-notes/tree/main/containers/wordpress
+[hdub-tech-xmlrpc-request]:    https://gist.github.com/hdub-tech/c4d28ce321282de429f86df6bc1d554f
+<!-- Official WordPress stuff -->
+[wp-3.5-b1-rn]:           https://wordpress.org/news/2012/09/wordpress-3-5-beta-1/
+[wp-4.4-rn]:              https://wordpress.org/news/2015/12/clifford/
+[wp-4.4-nerf-xmlrpc]:     https://github.com/WordPress/wordpress-develop/commit/75ab50c
+[wp-4.7-rn]:              https://wordpress.org/news/2016/12/vaughan/
+[wp-4.7-list-users]:      https://github.com/WordPress/wordpress-develop/blob/4.7.0/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L190-L199
 [wp-brute-force-defense]: https://developer.wordpress.org/advanced-administration/security/brute-force/#key-defenses
-[wp-container]: https://hub.docker.com/_/wordpress
-[wp-discovery]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#discovering-the-api
-[wp-enable-2fa]: https://developer.wordpress.org/advanced-administration/security/mfa/
-[wp-forums]: https://wordpress.com/forums/
-[wp-getub-added]: https://github.com/WordPress/wordpress-develop/blob/2.6.0/xmlrpc.php#L319-L323
-[wp-rest-api-docs]: https://developer.wordpress.org/rest-api/reference/
-[wp-rn]: https://wordpress.org/news/category/releases/
-[wp-rsd]: https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
-[wp-source-code]: https://github.com/WordPress/wordpress-develop
-[wp-trac-getub]: https://core.trac.wordpress.org/ticket/7130
-[wp-trac-milestone]: https://core.trac.wordpress.org/query?milestone=2.5.1&resolution=fixed&status=closed&order=component&desc=1
-[wp-unauth-list-users]: https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
-[wp-xmlrpc]: https://developer.wordpress.org/apis/xml-rpc/
-[wp-xmlrpc-old]: https://codex.wordpress.org/XML-RPC_WordPress_API
+[wp-container]:           https://hub.docker.com/_/wordpress
+[wp-discovery]:           https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#discovering-the-api
+[wp-enable-2fa]:          https://developer.wordpress.org/advanced-administration/security/mfa/
+[wp-forums]:              https://wordpress.com/forums/
+[wp-getub-added]:         https://github.com/WordPress/wordpress-develop/blob/2.6.0/xmlrpc.php#L319-L323
+[wp-rest-api-docs]:       https://developer.wordpress.org/rest-api/reference/
+[wp-rn]:                  https://wordpress.org/news/category/releases/
+[wp-rsd]:                 https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/#rsd-really-simple-discovery
+[wp-source-code]:         https://github.com/WordPress/wordpress-develop
+[wp-trac-getub]:          https://core.trac.wordpress.org/ticket/7130
+[wp-trac-milestone]:      https://core.trac.wordpress.org/query?milestone=2.5.1&resolution=fixed&status=closed&order=component&desc=1
+[wp-unauth-list-users]:   https://github.com/WordPress/wordpress-develop/blob/7.0.4/src/wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php#L321-L323
+[wp-xmlrpc]:              https://developer.wordpress.org/apis/xml-rpc/
+[wp-xmlrpc-old]:          https://codex.wordpress.org/XML-RPC_WordPress_API
 [reddit-wp-unauth-list-users]: https://www.reddit.com/r/ProWordPress/comments/1clp2dm/comment/l2v1nu2/
-[cloudflare-wp-bf-attack]: https://blog.cloudflare.com/a-look-at-the-new-wordpress-brute-force-amplification-attack/
-[docksal]:       https://docksal.io
-[docksal-bp-wp]: https://github.com/docksal/boilerplate-wordpress 
-[hacktricks-wp]: https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
-[sucuri-xmlrpc]: https://blog.sucuri.net/2015/10/brute-force-amplification-attacks-against-wordpress-xmlrpc.html#comment-6841
-[kinsta-xmlrpc]: https://kinsta.com/blog/xmlrpc-php/
-[nist-wp]: https://nvd.nist.gov/vuln/search#/nvd/home?cpeFilterMode=cpe&cpeName=cpe:2.3:a:wordpress:wordpress:-:*:*:*:*:*:*:*&resultType=records
-[redhat-rootless-podman]: https://www.redhat.com/en/blog/rootless-podman
+<!-- Everything else -->
+[cloudflare-wp-bf-attack]:        https://blog.cloudflare.com/a-look-at-the-new-wordpress-brute-force-amplification-attack/
+[DC512]:                          https://www.meetup.com/dc512atx/
+[docksal]:                        https://docksal.io
+[docksal-bp-wp]:                  https://github.com/docksal/boilerplate-wordpress 
+[hacktricks-wp]:                  https://hacktricks.wiki/en/network-services-pentesting/pentesting-web/wordpress.html
+[sucuri-xmlrpc]:                  https://blog.sucuri.net/2015/10/brute-force-amplification-attacks-against-wordpress-xmlrpc.html#comment-6841
+[kinsta-xmlrpc]:                  https://kinsta.com/blog/xmlrpc-php/
+[nist-wp]:                        https://nvd.nist.gov/vuln/search#/nvd/home?cpeFilterMode=cpe&cpeName=cpe:2.3:a:wordpress:wordpress:-:*:*:*:*:*:*:*&resultType=records
+[redhat-rootless-podman]:         https://www.redhat.com/en/blog/rootless-podman
 [windshock-wp-vulns-mitigations]: https://windshock.github.io/en/post/2025-03-28-xml-rpc-security-vulnerabilities-analysis-and-mitigation-strategies/
-[wpxploit]: https://github.com/VigneshSahoo/wpxploit
-[xmlrpc-multicall]: https://web.archive.org/web/20060624230303/http://www.xmlrpc.com/discuss/msgReader$1208?mode=topic
-[zscaler-wp-malware]: https://www.zscaler.com/blogs/security-research/malware-leveraging-xml-rpc-vulnerability-exploit-wordpress-sites
+[wpxploit]:                       https://github.com/VigneshSahoo/wpxploit
+[xmlrpc-multicall]:               https://web.archive.org/web/20060624230303/http://www.xmlrpc.com/discuss/msgReader$1208?mode=topic
+[zscaler-wp-malware]:             https://www.zscaler.com/blogs/security-research/malware-leveraging-xml-rpc-vulnerability-exploit-wordpress-sites
