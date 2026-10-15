@@ -18,6 +18,7 @@
   * [[imPAC]]
   * [[Prowler]]
 * [[Programming Languages]]
+    * [[Powershell]]
     * [[Python]]
 * [[Wikis]]
   * [[Wiki comparisons]]
